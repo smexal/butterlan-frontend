@@ -1,8 +1,6 @@
 @use 'colors';
 @use 'typography';
-
-$screen-md: 1024px;
-$screen-sm: 768px;
+@use 'sizes';
 
 body {
   color: colors.$gray-900;
@@ -19,7 +17,16 @@ body {
   align-items: center;
   position: sticky;
   height: 120px;
-  border-bottom: 4px solid colors.$color-primary-default;
+
+  &:after {
+    content :'';
+    height: 4px;
+    background-color: colors.$color-primary-default;
+    border-radius: sizes.$size-border-radius;
+    width: 100%;
+    position: absolute;
+    bottom: 0;
+  }
 }
 
 .logo {
@@ -37,11 +44,28 @@ body {
 
 .icon-button {
   background-color: colors.$gray-200;
-  height: 54px;
-  width: 216px;
+  padding: sizes.$size-02x;
   text-decoration: none;
+  border-radius: sizes.$size-border-radius;
+  box-shadow: colors.$shadow-default;
+  min-width: sizes.$size-24x;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  @extend .strong;
   color: colors.$gray-900;
-  font-family: 'Exo 2';
-  font-weight: 700;
-  font-size: 16px;
+
+  svg {
+    opacity: 20%;
+    transition: colors.$transition-time;
+    stroke: colors.$gray-900;
+  }
+
+  &:hover {
+    svg {
+      opacity: 100%;
+      stroke: colors.$color-primary-default;
+    }
+  }
 }

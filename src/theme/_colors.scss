@@ -13,3 +13,10 @@ $gray-200:                    #1F1D1D;
 $gray-400:                    #474444;
 $gray-600:                    #B3B3B3;
 $gray-900:                    #FFFFFF;
+
+
+/**
+  Misc
+**/
+$shadow-default: 2px 2px 8px 0px hsba(0, 0%, 0%, 0.12);
+$transition-time: 200ms;
