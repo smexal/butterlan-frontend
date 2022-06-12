@@ -2,7 +2,7 @@
 @use 'typography';
 
 $screen-md: 1024px;
-$screen-sm:  768px;
+$screen-sm: 768px;
 
 body {
   color: colors.$gray-900;
@@ -12,4 +12,25 @@ body {
 .wrapper {
   max-width: 1664px;
   margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  position: sticky;
+  height: 120px;
+  border-bottom: 4px solid colors.$color-primary-default;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  height: 100%;
+  margin-right: 25px;
+  padding-right: 25px;
+
+  img {
+    width: 100%;
+  }
 }
