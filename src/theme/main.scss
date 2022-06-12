@@ -34,8 +34,8 @@ body {
   flex-direction: column;
   justify-content: center;
   height: 100%;
-  margin-right: 25px;
-  padding-right: 25px;
+  margin-right: sizes.$size-04x;
+  padding-right: sizes.$size-04x;
 
   img {
     width: 100%;
