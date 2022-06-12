@@ -1,7 +1,7 @@
 const DesignSystem = () =>  {
   return (
-    <div className="design-system">
-      system...
+    <div className="wrapper design-system">
+      <h1>Design System</h1>
     </div>
   );
 }

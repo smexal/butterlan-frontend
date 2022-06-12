@@ -1,6 +1,6 @@
 @import url('//fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap');
 
-body {
+:root {
   font-size: 16px;
   font-family: 'Exo 2', sans-serif;
 }
@@ -30,4 +30,18 @@ small, .small {
 
 .uppercase {
   text-transform: uppercase;
+}
+
+// tablet
+@media only screen and (max-width: 1024px) {
+  :root {
+    font-size: 14px;
+  }
+}
+
+// mobile
+@media only screen and (max-width: 768px) {
+  :root {
+    font-size: 8px;
+  }
 }
