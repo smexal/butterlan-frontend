@@ -25,7 +25,7 @@ export function useEvents() {
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [pagination.page]);
 
   return { events, pagination, setPagination };
 }
