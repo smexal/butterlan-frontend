@@ -8,7 +8,12 @@ export function Header() {
       <a className="logo" href="/">
         <img src={mainLogo} style={{ width: '122px', height: '28px' }} alt="Butterlan Logo" />
       </a>
-      <IconButton icon="chevrons-right" />
+      <IconButton icon="chevrons-right">
+        <div>
+          <span>ButterLan</span>
+          <span className="primary">#14</span>
+        </div>
+      </IconButton>
     </header>
   );
 }

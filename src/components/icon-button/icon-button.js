@@ -1,12 +1,10 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 
-export function IconButton({
-  icon = 'arrow-right'
-}) {
+export function IconButton({ icon = 'arrow-right', children }) {
   return (
     <a className="icon-button" href="/">
-      <span>ButterLan #14</span>
+      {children}
       <FeatherIcon icon={icon} size={24} />
     </a>
   );

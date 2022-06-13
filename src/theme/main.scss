@@ -2,6 +2,10 @@
 @use 'typography';
 @use 'sizes';
 
+.primary {
+  color: colors.$color-primary-default;
+}
+
 body {
   color: colors.$gray-900;
   background-color: colors.$gray-000;
@@ -19,7 +23,7 @@ body {
   height: 120px;
 
   &:after {
-    content :'';
+    content: '';
     height: 4px;
     background-color: colors.$color-primary-default;
     border-radius: sizes.$size-border-radius;
