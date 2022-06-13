@@ -3,12 +3,14 @@ import './theme/main.scss';
 import { Routes, Route } from 'react-router-dom';
 import Home from './views/home';
 import DesignSystem from './views/design-system';
+import DynamicPage from 'views/dynamic-page';
 
 const App = () =>  {
   return (
     <div className="App">
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="c/:page" element={<DynamicPage />} />
         <Route path="design-system" element={<DesignSystem />} />
       </Routes>
     </div>

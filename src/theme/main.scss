@@ -37,9 +37,14 @@ a {
       &:not(:first-child) {
         margin-left: sizes.$size-03x;
       }
-      text-transform: uppercase;
-      font-size: 12px; // TODO
-      font-weight: 700;
+      @extend .uppercase;
+      @extend .small;
+      @extend .strong;
+      transition: colors.$transition-time;
+      
+      &:hover {
+        color: colors.$color-primary-default;
+      }
     }
   }
 

@@ -22,9 +22,9 @@ export function Header() {
           );
         })}
         <div className="links shift-right">
-        {navigation.map(({ id, title }) => {
+        {navigation.map(({ id, title, path }) => {
           return (
-            <a href="/" key={id}>{title}</a>
+            <a href={`/c/${path}`} key={id}>{title}</a>
           );
         })}
         </div>
