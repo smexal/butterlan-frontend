@@ -1,19 +1,22 @@
 import React from 'react';
 import mainLogo from 'assets/butterlan-logo.svg';
 import { IconButton } from 'components/icon-button/icon-button';
+import { useEvents } from 'hooks/useEvents';
 
 export function Header() {
+  const { events } = useEvents();
   return (
     <header className="header wrapper">
       <a className="logo" href="/">
         <img src={mainLogo} style={{ width: '122px', height: '28px' }} alt="Butterlan Logo" />
       </a>
-      <IconButton icon="chevrons-right">
-        <div>
-          <span>ButterLan</span>
-          <span className="primary">#14</span>
-        </div>
-      </IconButton>
+      {events.map(({ attributes }) => {
+        return (
+          <IconButton icon="chevrons-right">
+            <span>{attributes.title}</span>
+          </IconButton>
+        );
+      })}
     </header>
   );
 }
