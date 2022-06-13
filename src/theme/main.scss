@@ -33,8 +33,6 @@ a {
   }
 
   .links {
-    margin-left: auto;
-
     a {
       &:not(:first-child) {
         margin-left: sizes.$size-03x;
@@ -93,4 +91,21 @@ a {
       stroke: colors.$color-primary-default;
     }
   }
+}
+
+.shift-right {
+  margin-left: auto;
+}
+
+.default-margin-left {
+  margin-left: sizes.$size-02x;
+}
+
+.vertical-line {
+  border-left: 1px solid #3e3e3e;
+  height: sizes.$size-02x;
+  margin-left: sizes.$size-02x;
+  // TODO this is hacky, sorry!
+  position: relative;
+  top: 2px;
 }

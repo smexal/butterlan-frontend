@@ -1,4 +1,5 @@
 import React from 'react';
+import FeatherIcon from 'feather-icons-react';
 import mainLogo from 'assets/butterlan-logo.svg';
 import { IconButton } from 'components/icon-button/icon-button';
 import { useEvents } from 'hooks/useEvents';
@@ -18,12 +19,20 @@ export function Header() {
             </IconButton>
           );
         })}
-        <div className="links">
+        <div className="links shift-right">
           <a href="/">Über uns</a>
           <a href="/">Sponsoren</a>
           <a href="/">Unterstützen</a>
           <a href="/">Teams</a>
           <a href="/">Veranstaltungen</a>
+        </div>
+        <div className="vertical-line" />
+        <div className="links default-margin-left">
+          <a href="/">Login</a>
+        </div>
+        <div className="vertical-line" />
+        <div className="links default-margin-left">
+          <FeatherIcon icon="bell" size={12} />
         </div>
       </nav>
     </header>
