@@ -10,9 +10,9 @@ export function Header() {
       <a className="logo" href="/">
         <img src={mainLogo} style={{ width: '122px', height: '28px' }} alt="Butterlan Logo" />
       </a>
-      {events.map(({ attributes }) => {
+      {events.map(({ id, attributes }) => {
         return (
-          <IconButton icon="chevrons-right">
+          <IconButton key={id} icon="chevrons-right">
             <span>{attributes.title}</span>
           </IconButton>
         );
