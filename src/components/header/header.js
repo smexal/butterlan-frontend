@@ -3,9 +3,11 @@ import FeatherIcon from 'feather-icons-react';
 import mainLogo from 'assets/butterlan-logo.svg';
 import { IconButton } from 'components/icon-button/icon-button';
 import { useEvents } from 'hooks/useEvents';
+import { useMainNavigation } from 'hooks/useMainNavigation';
 
 export function Header() {
   const { events } = useEvents();
+  const { navigation } = useMainNavigation();
   return (
     <header className="header wrapper">
       <nav className="nav">
@@ -20,11 +22,11 @@ export function Header() {
           );
         })}
         <div className="links shift-right">
-          <a href="/">Über uns</a>
-          <a href="/">Sponsoren</a>
-          <a href="/">Unterstützen</a>
-          <a href="/">Teams</a>
-          <a href="/">Veranstaltungen</a>
+        {navigation.map(({ id, title }) => {
+          return (
+            <a href="/" key={id}>{title}</a>
+          );
+        })}
         </div>
         <div className="vertical-line" />
         <div className="links default-margin-left">
