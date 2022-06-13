@@ -18,9 +18,13 @@ body {
 
 .header {
   display: flex;
-  align-items: center;
   position: sticky;
-  height: 120px;
+  height: sizes.$size-16x;
+
+  .nav {
+    display: flex;
+    align-items: center;
+  }
 
   &:after {
     content: '';
