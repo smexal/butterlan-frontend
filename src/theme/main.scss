@@ -11,6 +11,11 @@ body {
   background-color: colors.$gray-000;
 }
 
+a {
+  text-decoration: none;
+  color: colors.$gray-900;
+}
+
 .wrapper {
   max-width: 1664px;
   margin: 0 auto;
@@ -24,6 +29,20 @@ body {
   .nav {
     display: flex;
     align-items: center;
+    width: 100%;
+  }
+
+  .links {
+    margin-left: auto;
+
+    a {
+      &:not(:first-child) {
+        margin-left: sizes.$size-03x;
+      }
+      text-transform: uppercase;
+      font-size: 12px; // TODO
+      font-weight: 700;
+    }
   }
 
   &:after {
@@ -53,7 +72,6 @@ body {
 .icon-button {
   background-color: colors.$gray-200;
   padding: sizes.$size-02x;
-  text-decoration: none;
   border-radius: sizes.$size-border-radius;
   box-shadow: colors.$shadow-default;
   min-width: sizes.$size-24x;
@@ -62,7 +80,6 @@ body {
   align-items: center;
 
   @extend .strong;
-  color: colors.$gray-900;
 
   svg {
     opacity: 20%;

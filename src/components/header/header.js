@@ -18,6 +18,13 @@ export function Header() {
             </IconButton>
           );
         })}
+        <div className="links">
+          <a href="/">Über uns</a>
+          <a href="/">Sponsoren</a>
+          <a href="/">Unterstützen</a>
+          <a href="/">Teams</a>
+          <a href="/">Veranstaltungen</a>
+        </div>
       </nav>
     </header>
   );
