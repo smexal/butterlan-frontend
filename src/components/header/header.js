@@ -4,6 +4,7 @@ import mainLogo from 'assets/butterlan-logo.svg';
 import { IconButton } from 'components/icon-button/icon-button';
 import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
+import { Link } from 'react-router-dom';
 
 export function Header() {
   const { events } = useEvents();
@@ -11,9 +12,9 @@ export function Header() {
   return (
     <header className="header wrapper">
       <nav className="nav">
-        <a className="logo" href="/">
+        <Link className="logo" to="/">
           <img src={mainLogo} style={{ width: '122px', height: '28px' }} alt="Butterlan Logo" />
-        </a>
+        </Link>
         {events.map(({ id, attributes }) => {
           return (
             <IconButton key={id} icon="chevrons-right">
@@ -24,13 +25,13 @@ export function Header() {
         <div className="links shift-right">
         {navigation.map(({ id, title, path }) => {
           return (
-            <a href={`/c/${path}`} key={id}>{title}</a>
+            <Link to={`/c/${path}`} key={id}>{title}</Link>
           );
         })}
         </div>
         <div className="vertical-line" />
         <div className="links default-margin-left">
-          <a href="/">Login</a>
+          <Link href="/">Login</Link>
         </div>
         <div className="vertical-line" />
         <div className="links default-margin-left">
