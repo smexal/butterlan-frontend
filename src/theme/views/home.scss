@@ -1,0 +1,11 @@
+@use '../sizes';
+
+.home {
+  > .widget {
+    margin-top: sizes.$size-04x;
+
+    &.upcoming-events {
+      max-width: 50%;
+    }
+  }
+}

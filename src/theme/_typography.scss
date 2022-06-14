@@ -1,3 +1,5 @@
+@use 'sizes';
+@use 'colors';
 @import url('//fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap');
 
 :root {
@@ -13,11 +15,13 @@ h1, .h1 {
 h2, .h2 {
   font-size: 1.500rem; // 24px
   font-weight: 800;
+  margin-bottom: sizes.$size-04x;
 }
 
 h3, .h3 {
   font-size: 1.125rem; // 18px
   font-weight: 800;
+  margin-bottom: sizes.$size-01x;
 }
 
 .strong, strong {
@@ -25,7 +29,11 @@ h3, .h3 {
 }
 
 small, .small {
-  font-size: 0.666rem;
+  font-size: 0.75rem;
+}
+
+.discreet {
+  color: colors.$gray-600;
 }
 
 .uppercase {

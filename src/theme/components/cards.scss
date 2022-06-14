@@ -1,0 +1,50 @@
+@use '../sizes';
+@use '../colors';
+
+.card {
+  background-color: colors.$gray-200;
+  padding: sizes.$size-02x;
+  border-radius: sizes.$size-border-radius;
+
+  /** event card - primarely for home **/
+  &.event {
+    max-width: 45%;
+    min-width: 45%;
+
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    min-height: sizes.$size-12x;
+
+    * {
+      transition: colors.$transition-time;
+    }
+
+    .inner {
+      display: flex;
+      justify-content: space-between;
+      flex-direction: column;
+    }
+
+    &:hover {
+      svg {
+        stroke: colors.$color-primary-default;
+      }
+
+      .button-area {
+        transform: scale(1.2);
+      }
+    }
+
+    .button-area {
+      background-color: colors.$gray-000;
+      border-radius: sizes.$size-border-radius;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 0 sizes.$size-01x;
+      transform-origin: left center;
+      transform: scale(1.1);
+    }
+  }
+}
