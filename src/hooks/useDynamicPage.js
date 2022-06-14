@@ -1,28 +1,34 @@
 import { useEffect, useState } from 'react';
 
-export function useDynamicPage(pageId) {
-  const [page, setPageContent] = useState([]);
+export function useDynamicPage(path) {
+  const [content, setPageContent] = useState(false);
   useEffect(() => {
     let isMounted = true;
 
-    function fetchNavigation() {
-      fetch('/api/pages/' + pageId)
+    function fetchDynamicPage() {
+      fetch('/api/navigation/render/1?path=/' + path)
         .then((data) => data.json())
         .then((responseData) => {
-          if (!isMounted) {
+          if(typeof responseData[0] === 'undefined') {
             return;
           }
-
-          setPageContent(responseData);
+          fetch('/api/pages/' + responseData[0].related.id + '?populate=*')
+            .then((data) => data.json())
+            .then((responseData) => {
+              if (!isMounted) {
+                return;
+              }
+              setPageContent(responseData.data);
+            });
         });
     }
 
-    fetchNavigation();
+    fetchDynamicPage();
 
     return () => {
       isMounted = false;
     };
-  }, []);
+  }, [path]);
 
-  return { page };
+  return { content };
 }
