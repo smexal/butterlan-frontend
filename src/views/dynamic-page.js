@@ -1,6 +1,6 @@
-import { Header } from 'components/header/header';
 import { useDynamicPage } from 'hooks/useDynamicPage';
 import { useParams } from 'react-router-dom';
+import '../theme/dynamic-view.scss';
 
 const DynamicPage = () => {
   let { page } = useParams();
@@ -8,7 +8,7 @@ const DynamicPage = () => {
 
   return ( 
     content ? 
-    <div className="home">
+    <div className="dynamic-view">
       <div className="wrapper">
         <h1>{content.attributes.title}</h1>
       </div>

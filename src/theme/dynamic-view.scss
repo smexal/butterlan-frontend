@@ -1,0 +1,7 @@
+@use 'sizes';
+
+.dynamic-view {
+  h1:first-child {
+    margin-top: sizes.$size-03x;
+  }
+}
