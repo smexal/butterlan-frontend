@@ -5,11 +5,9 @@ import { IconButton } from 'components/icon-button/icon-button';
 import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
 import { Link } from 'react-router-dom';
-import { subtractWeeks } from 'utils/date';
 
 export function Header() {
-  const minusWeeks = subtractWeeks(2);
-  const { events } = useEvents('filters[start][$gte]=' + minusWeeks.toISOString());
+  const { events } = useEvents('future');
   const { navigation } = useMainNavigation();
   return (
     <header className="header wrapper">

@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
+import { subtractWeeks } from 'utils/date';
 
-export function useEvents(filter) {
+/**
+ * 
+ * @param {*} type - past/future/all
+ * @returns 
+ */
+export function useEvents(type) {
   const [events, setEvents] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, pageCount: 1, pageSize: 25, total: 1 });
 
@@ -8,6 +14,14 @@ export function useEvents(filter) {
     let isMounted = true;
 
     function fetchEvents() {
+      const minusWeeks = subtractWeeks(2);
+      let filter = false;
+      if(type === 'future') {
+        filter = 'filters[start][$gte]=' + minusWeeks.toISOString();
+      } else if (type === 'past' ) {
+        filter = 'filters[start][$lte]=' + minusWeeks.toISOString();
+      }
+
       fetch('/api/events' + (filter ? '?' + filter : ''))
         .then((data) => data.json())
         .then((responseData) => {
@@ -26,7 +40,7 @@ export function useEvents(filter) {
     return () => {
       isMounted = false;
     };
-  }, [pagination.page, filter]);
+  }, [pagination.page]);
 
   return { events, pagination, setPagination };
 }
