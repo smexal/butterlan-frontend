@@ -40,7 +40,7 @@ export function useEvents(type) {
     return () => {
       isMounted = false;
     };
-  }, [pagination.page]);
+  }, [pagination.page, type]);
 
   return { events, pagination, setPagination };
 }
