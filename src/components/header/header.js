@@ -31,7 +31,7 @@ export function Header() {
         </div>
         <div className="vertical-line" />
         <div className="links default-margin-left">
-          <Link href="/">Login</Link>
+          <Link to="/">Login</Link>
         </div>
         <div className="vertical-line" />
         <div className="links default-margin-left">

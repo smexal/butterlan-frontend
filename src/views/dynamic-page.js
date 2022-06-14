@@ -9,7 +9,6 @@ const DynamicPage = () => {
   return ( 
     content ? 
     <div className="home">
-      <Header />
       <div className="wrapper">
         <h1>{content.attributes.title}</h1>
       </div>
