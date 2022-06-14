@@ -1,5 +1,6 @@
 import './theme/reset.scss';
 import './theme/main.scss';
+import './theme/header.scss';
 import { Routes, Route } from 'react-router-dom';
 import Home from './views/home';
 import DesignSystem from './views/design-system';

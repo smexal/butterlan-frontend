@@ -21,57 +21,6 @@ a {
   margin: 0 auto;
 }
 
-.header {
-  display: flex;
-  position: sticky;
-  height: sizes.$size-16x;
-
-  .nav {
-    display: flex;
-    align-items: center;
-    width: 100%;
-  }
-
-  .links {
-    a {
-      &:not(:first-child) {
-        margin-left: sizes.$size-03x;
-      }
-      @extend .uppercase;
-      @extend .small;
-      @extend .strong;
-      transition: colors.$transition-time;
-      
-      &:hover {
-        color: colors.$color-primary-default;
-      }
-    }
-  }
-
-  &:after {
-    content: '';
-    height: 4px;
-    background-color: colors.$color-primary-default;
-    border-radius: sizes.$size-border-radius;
-    width: 100%;
-    position: absolute;
-    bottom: 0;
-  }
-}
-
-.logo {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  height: 100%;
-  margin-right: sizes.$size-04x;
-  padding-right: sizes.$size-04x;
-
-  img {
-    width: 100%;
-  }
-}
-
 .icon-button {
   background-color: colors.$gray-200;
   padding: sizes.$size-02x;
