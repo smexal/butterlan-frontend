@@ -1,5 +1,15 @@
 {
+  "base": {
+    "email": "E-Mail Adresse",
+    "password": "Passwort",
+    "login": "Anmelden"
+  },
   "home": {
     "upcoming_events": "Kommende Veranstaltungen"
+  },
+  "login": {
+    "title": "Bei der Butterlan Website anmelden",
+    "recover_login": "Zugangsdaten vergessen?",
+    "registration_cta": "Noch kein Mitglied? Jetzt registrieren!"
   }
 }

@@ -2,8 +2,13 @@
 @use 'typography';
 @use 'sizes';
 
-.primary {
-  color: colors.$color-primary-default;
+::-moz-selection {
+  color: colors.$gray-000;
+  background: colors.$color-primary-default;
+}
+::selection {
+  color: colors.$gray-000;
+  background: colors.$color-primary-default;
 }
 
 body {
@@ -14,37 +19,16 @@ body {
 a {
   text-decoration: none;
   color: colors.$gray-900;
+  transition: colors.$transition-time;
+
+  &:hover {
+    color: colors.$color-primary-default;
+  }
 }
 
 .wrapper {
   max-width: 1664px;
   margin: 0 auto;
-}
-
-.icon-button {
-  background-color: colors.$gray-200;
-  padding: sizes.$size-02x;
-  border-radius: sizes.$size-border-radius;
-  box-shadow: colors.$shadow-default;
-  min-width: sizes.$size-24x;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  @extend .strong;
-
-  svg {
-    opacity: 20%;
-    transition: colors.$transition-time;
-    stroke: colors.$gray-900;
-  }
-
-  &:hover {
-    svg {
-      opacity: 100%;
-      stroke: colors.$color-primary-default;
-    }
-  }
 }
 
 .shift-right {
@@ -64,8 +48,30 @@ a {
   top: 2px;
 }
 
-.card-grid {
+.card-grid, .spaced-flex {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
+
+  &.vertical-center {
+    align-items: center;
+  }
+}
+
+.center-flex {
+  display: flex;
+  min-height: 80vh;
+  align-items: center;
+  justify-content: center;
+}
+.center-box {
+  width: 50%;
+  min-height: 240px;
+}
+
+hr {
+  border:none;
+  border-bottom: 2px solid colors.$gray-400;
+  border-radius: sizes.$size-border-radius;
+  margin: sizes.$size-02x 0;
 }

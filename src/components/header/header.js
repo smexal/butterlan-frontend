@@ -1,7 +1,7 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 import mainLogo from 'assets/butterlan-logo.svg';
-import { IconButton } from 'components/icon-button/icon-button';
+import { IconButton } from 'components/forms/icon-button';
 import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
 import { Link } from 'react-router-dom';
@@ -31,7 +31,7 @@ export function Header() {
         </div>
         <div className="vertical-line" />
         <div className="links default-margin-left">
-          <Link to="/">Login</Link>
+          <Link to="/login">Login</Link>
         </div>
         <div className="vertical-line" />
         <div className="links default-margin-left">

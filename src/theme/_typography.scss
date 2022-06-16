@@ -2,9 +2,18 @@
 @use 'colors';
 @import url('//fonts.googleapis.com/css2?family=Exo+2:wght@400;700&display=swap');
 
+$font : 'Exo 2', sans-serif;
+
 :root {
   font-size: 16px;
-  font-family: 'Exo 2', sans-serif;
+  font-family: $font;
+}
+
+p, .regular {
+  font-size: 1rem;
+  line-height: 1.5rem;
+  color: colors.$gray-900;
+  font-family: $font;
 }
 
 h1, .h1 {

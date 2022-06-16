@@ -1,0 +1,8 @@
+@use '../sizes';
+
+.login {
+  hr + a {
+    display: block;
+    margin-top: sizes.$size-04x;
+  }
+}

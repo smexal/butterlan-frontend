@@ -1,0 +1,35 @@
+@use '../sizes';
+@use '../colors';
+@use '../main';
+@use '../typography';
+
+.icon-button {
+  background-color: colors.$gray-200;
+  padding: sizes.$size-02x;
+  border-radius: sizes.$size-border-radius;
+  box-shadow: colors.$shadow-default;
+  min-width: sizes.$size-24x;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  border: none;
+  color: colors.$gray-900;
+  font-family: typography.$font;
+  font-size: 1rem;
+
+  @extend .strong;
+
+  svg {
+    opacity: 20%;
+    transition: colors.$transition-time;
+    stroke: colors.$gray-900;
+  }
+
+  &:hover {
+    svg {
+      opacity: 100%;
+      stroke: colors.$color-primary-default;
+    }
+  }
+}

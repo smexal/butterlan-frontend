@@ -1,0 +1,45 @@
+@use "../sizes";
+@use "../colors";
+@use "../typography";
+
+.small-label {
+  @extend .small;
+  top: sizes.$size-01x;
+  left: sizes.$size-02x;
+}
+
+.input-container {
+  position: relative;
+  margin-bottom: sizes.$size-02x;
+  
+  label {
+    position: absolute;
+    pointer-events: none;
+    transition: colors.$transition-time;
+    left: sizes.$size-02x;
+    top: sizes.$size-02x;
+    color: colors.$gray-600;
+  }
+
+  svg {
+    position: absolute;
+    right: sizes.$size-02x;
+    stroke: colors.$gray-400;
+    top: 50%;
+    margin-top: -11px;
+  }
+
+  input {
+    background-color: colors.$gray-000;
+    border: 2px solid colors.$gray-400;
+    border-radius: sizes.$size-border-radius;
+    width: 100%;
+    padding: sizes.$size-02x sizes.$size-02x sizes.$size-01x sizes.$size-02x;
+
+    @extend .regular;
+
+    &.has-data + label, &:focus + label {
+      @extend .small-label;
+    }
+  }
+}

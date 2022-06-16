@@ -8,13 +8,12 @@
 
   /** event card - primarely for home **/
   &.event {
-    max-width: 45%;
-    min-width: 45%;
+    min-width: 49%;
 
     display: flex;
     flex-direction: row;
     justify-content: space-between;
-    min-height: sizes.$size-12x;
+    min-height: sizes.$size-16x;
 
     * {
       transition: colors.$transition-time;

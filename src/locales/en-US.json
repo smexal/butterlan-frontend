@@ -1,5 +1,15 @@
 {
+  "base": {
+    "email": "Email Address",
+    "password": "Password",
+    "login": "Sign in"
+  },
   "home": {
     "upcoming_events": "Scheduled events"
+  },
+  "login": {
+    "title": "Sign in to Butterlan website",
+    "recover_login": "Forgot your credentials?",
+    "registration_cta": "Not a member yet? Signup now!"
   }
 }
