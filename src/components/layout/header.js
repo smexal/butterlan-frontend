@@ -15,7 +15,7 @@ export function Header() {
   useEffect(() => {
     window.addEventListener('loginout',((e) => {
       setUser(getUser());
-    }).bind(this));
+    }));
   }, []);
 
   return (
