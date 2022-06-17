@@ -5,6 +5,9 @@
     "password": "Password",
     "login": "Sign in"
   },
+  "header": {
+    "login": "Login"
+  },
   "home": {
     "upcoming_events": "Scheduled events"
   },

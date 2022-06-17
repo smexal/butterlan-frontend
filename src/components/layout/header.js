@@ -6,8 +6,10 @@ import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
 import { Link } from 'react-router-dom';
 import { getUser, isLoggedIn } from 'api/authentication';
+import { useTranslation } from 'react-i18next';
 
 export function Header() {
+  const { t } = useTranslation();
   const { events } = useEvents('future');
   const { navigation } = useMainNavigation();
   const [user, setUser] = useState(getUser());
@@ -39,7 +41,7 @@ export function Header() {
           );
         })}
         <div className="vertical-line" />
-        {isLoggedIn() ? <Link to="/profile">{user.username} <FeatherIcon icon="user" size={16} /></Link>: <Link to="/login">Login</Link>}
+        {isLoggedIn() ? <Link to="/profile">{user.username} <FeatherIcon icon="user" size={16} /></Link>: <Link to="/login">{t('header.login')}</Link>}
         <div className="vertical-line" />
         <div className="notifications">
           <FeatherIcon icon="bell" size={16} />

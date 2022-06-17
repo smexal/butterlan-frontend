@@ -5,6 +5,9 @@
     "password": "Passwort",
     "login": "Anmelden"
   },
+  "header": {
+    "login": "Anmelden"
+  },
   "home": {
     "upcoming_events": "Kommende Veranstaltungen"
   },
