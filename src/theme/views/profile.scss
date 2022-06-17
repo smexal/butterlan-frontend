@@ -1,0 +1,14 @@
+@use "../sizes";
+
+.profile {
+  .header {
+    margin-top: sizes.$size-04x;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    h1 {
+      margin-top: 0;
+    }
+  }
+}

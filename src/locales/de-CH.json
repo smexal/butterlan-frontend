@@ -1,6 +1,7 @@
 {
   "base": {
     "email": "E-Mail Adresse",
+    "email_or_username": "E-Mail Adresse oder Benutzername",
     "password": "Passwort",
     "login": "Anmelden"
   },
@@ -10,6 +11,12 @@
   "login": {
     "title": "Bei der Butterlan Website anmelden",
     "recover_login": "Zugangsdaten vergessen?",
-    "registration_cta": "Noch kein Mitglied? Jetzt registrieren!"
+    "registration_cta": "Noch kein Mitglied? Jetzt registrieren!",
+    "error": "Du kannst dich mit diesen Daten nicht anmelden.",
+    "success": "Anmeldung erfolgreich"
+  },
+  "profile": {
+    "logout": "Abmelden",
+    "logout_success": "Erfolgreich abgemeldet"
   }
 }

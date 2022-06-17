@@ -2,6 +2,11 @@
 @use 'typography';
 @use 'sizes';
 
+:root {
+  --toastify-color-dark: #{colors.$gray-200};
+  --toastify-font-family: #{typography.$font};
+}
+
 ::-moz-selection {
   color: colors.$gray-000;
   background: colors.$color-primary-default;
@@ -42,8 +47,6 @@ a {
 .vertical-line {
   border-left: 1px solid #3e3e3e;
   height: sizes.$size-02x;
-  margin-left: sizes.$size-02x;
-  // TODO this is hacky, sorry!
   position: relative;
   top: 2px;
 }
@@ -74,4 +77,8 @@ hr {
   border-bottom: 2px solid colors.$gray-400;
   border-radius: sizes.$size-border-radius;
   margin: sizes.$size-02x 0;
+}
+
+.view h1:first-child {
+  margin-top: sizes.$size-03x;
 }

@@ -38,6 +38,11 @@
 
     @extend .regular;
 
+    &:focus, &:focus-visible {
+      outline: none;
+      border-color: colors.$color-primary-default;
+    }
+
     &.has-data + label, &:focus + label {
       @extend .small-label;
     }

@@ -1,6 +1,7 @@
 {
   "base": {
     "email": "Email Address",
+    "email_or_username": "E-Mail Address or Username",
     "password": "Password",
     "login": "Sign in"
   },
@@ -10,6 +11,12 @@
   "login": {
     "title": "Sign in to Butterlan website",
     "recover_login": "Forgot your credentials?",
-    "registration_cta": "Not a member yet? Signup now!"
+    "registration_cta": "Not a member yet? Signup now!",
+    "error": "Unable to login with these credentials.",
+    "success": "Login successful"
+  },
+  "profile": {
+    "logout": "Logout",
+    "logout_success": "Logout successful"
   }
 }

@@ -2,10 +2,11 @@
 @use 'colors';
 @use 'main';
 
-.header {
+header {
   display: flex;
   position: sticky;
   height: sizes.$size-16x;
+  justify-content: space-between;
 
   .nav {
     display: flex;
@@ -13,13 +14,24 @@
     width: 100%;
   }
 
-  .links {
+  .right {
+    display: flex;
+    height: 100%;
+    align-items: center;
+
     a {
       @extend .uppercase;
       @extend .small;
       @extend .strong;
+      display: flex;
+      white-space: nowrap;
+      align-items: center;
       transition: colors.$transition-time;
       padding: sizes.$size-02x;
+
+      svg {
+        margin-left: sizes.$size-01x;
+      }
       
       &:hover {
         color: colors.$color-primary-default;
@@ -48,5 +60,9 @@
     img {
       width: 100%;
     }
+  }
+
+  .notifications {
+    margin-left: sizes.$size-02x;
   }
 }

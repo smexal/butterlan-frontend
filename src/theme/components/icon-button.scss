@@ -20,6 +20,12 @@
 
   @extend .strong;
 
+  &.loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
   svg {
     opacity: 20%;
     transition: colors.$transition-time;

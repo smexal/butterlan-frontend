@@ -5,7 +5,6 @@ import '../../theme/components/cards.scss';
 import { formatDate } from 'utils/date';
 
 export function CardEvent({ event }) {
-  console.log(event);
   return (
     <Link className="card event" to="/">
       <div className="inner">

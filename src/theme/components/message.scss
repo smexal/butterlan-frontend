@@ -1,0 +1,17 @@
+@use '../sizes';
+@use '../colors';
+
+.card.message {
+  margin-bottom: sizes.$size-02x;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  
+  svg {
+    margin-right: sizes.$size-02x;
+  }
+
+  &.error {
+    background-color: colors.$color-primary-default;
+  }
+}

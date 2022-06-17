@@ -1,13 +1,16 @@
 import './theme/reset.scss';
+import 'react-toastify/dist/ReactToastify.min.css';
 import './theme/main.scss';
 import './theme/header.scss';
 
-import { Header } from 'components/header/header';
+import { Header } from 'components/layout/header';
 import { Routes, Route } from 'react-router-dom';
+import { ToastContainer } from 'react-toastify';
 import Home from './views/home';
 import DesignSystem from './views/design-system';
 import DynamicPage from 'views/dynamic-page';
 import Login from 'views/login';
+import Profile from 'views/profile';
 
 const App = () =>  {
   return (
@@ -17,8 +20,13 @@ const App = () =>  {
         <Route path="/" element={<Home />} />
         <Route path="c/:page" element={<DynamicPage />} />
         <Route path="login" element={<Login />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="design-system" element={<DesignSystem />} />
       </Routes>
+      <ToastContainer
+        position="bottom-right"
+        theme="dark"
+      />
     </div>
   );
 }
