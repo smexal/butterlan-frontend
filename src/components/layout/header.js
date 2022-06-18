@@ -36,11 +36,15 @@ export function Header() {
           );
         })}
         <div className="vertical-line" />
-        {isLoggedIn() ? <Link to="/profile">{user.username} <FeatherIcon icon="user" size={16} /></Link>: <Link to="/login">{t('header.login')}</Link>}
+        {isLoggedIn() ? <Link to="/profile"><span>{user.username}</span> <FeatherIcon icon="user" size={18} /></Link>: <Link to="/login">{t('header.login')}</Link>}
         <div className="vertical-line" />
-        <div className="notifications">
-          <FeatherIcon icon="bell" size={16} />
-        </div>
+        <Link to="/cart">
+          <FeatherIcon icon="shopping-bag" size={18} />
+        </Link>
+        <div className="vertical-line" />
+        <Link to="/notification">
+          <FeatherIcon icon="bell" size={18} />
+        </Link>
       </div>
     </header>
   );

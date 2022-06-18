@@ -29,7 +29,7 @@ header {
       transition: colors.$transition-time;
       padding: sizes.$size-02x;
 
-      svg {
+      span + svg {
         margin-left: sizes.$size-01x;
       }
       
@@ -60,6 +60,10 @@ header {
     img {
       width: 100%;
     }
+  }
+
+  .cart {
+    margin: 0 sizes.$size-02x;
   }
 
   .notifications {
