@@ -5,6 +5,7 @@ import '../../theme/components/cards.scss';
 import { formatDate } from 'utils/date';
 
 export function CardEvent({ event }) {
+  console.log(event);
   return (
     <Link className="card event" to={`/event/${event.slug}`}>
       <div className="inner">
@@ -16,8 +17,13 @@ export function CardEvent({ event }) {
         </div>
         <small className="uppercase discreet">30 / 40 Teilnehmer</small>
       </div>
-      <div className="button-area">
-        <FeatherIcon icon={"chevrons-right"} size={18} />
+      <div className="right">
+        <div className="image-area">
+          {event.logo.data ? <img width={80} src={event.logo.data.attributes.url} alt={event.logo.data.attributes.alternativeText} /> : <></>}
+        </div>
+        <div className="button-area">
+          <FeatherIcon icon={"chevrons-right"} size={18} />
+        </div>
       </div>
     </Link>
   );

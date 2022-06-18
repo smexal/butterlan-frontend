@@ -1,6 +1,6 @@
 import { useDynamicPage } from 'hooks/useDynamicPage';
 import { useParams } from 'react-router-dom';
-import '../theme/dynamic-view.scss';
+import '../theme/views/dynamic-view.scss';
 
 const DynamicPage = () => {
   let { page } = useParams();

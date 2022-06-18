@@ -20,7 +20,7 @@ const App = () =>  {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="c/:page" element={<DynamicPage />} />
-        <Route path="event/:eventId" element={<Event />} />
+        <Route path="event/:slug" element={<Event />} />
         <Route path="login" element={<Login />} />
         <Route path="profile" element={<Profile />} />
         <Route path="design-system" element={<DesignSystem />} />

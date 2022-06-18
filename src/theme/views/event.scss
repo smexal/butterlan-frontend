@@ -1,0 +1,7 @@
+@use '../sizes';
+
+.event {
+  h1:first-child {
+    margin-top: sizes.$size-05x;
+  }
+}

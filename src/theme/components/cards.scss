@@ -45,5 +45,17 @@
       transform-origin: left center;
       transform: scale(1.1);
     }
+
+    .right {
+      display: flex;
+
+      .image-area {
+        display: flex;
+        align-items: center;
+      }
+      img {
+        margin-right: sizes.$size-02x;
+      }
+    }
   }
 }

@@ -21,8 +21,11 @@ export function useEvents(type) {
       } else if (type === 'past' ) {
         filter = 'filters[start][$lte]=' + minusWeeks.toISOString();
       }
+      if (filter) {
+        filter += '&populate=logo'
+      }
 
-      fetch('/api/events' + (filter ? '?' + filter : ''))
+      fetch('/api/events' + (filter ? '?' + filter : '?populate=logo'))
         .then((data) => data.json())
         .then((responseData) => {
           if (!isMounted) {

@@ -17,7 +17,7 @@ p, .regular {
 }
 
 h1, .h1 {
-  font-size: 2.375rem; // 38px
+  font-size: 2.2rem; // 38px
   font-weight: 800;
 }
 
@@ -31,6 +31,13 @@ h3, .h3 {
   font-size: 1.125rem; // 18px
   font-weight: 800;
   margin-bottom: sizes.$size-01x;
+}
+
+h1, .h1, h2, .h2, h3, .h3 {
+  .highlight {
+    color: colors.$color-primary-default;
+    font-weight: 400;
+  }
 }
 
 .strong, strong {
