@@ -1,24 +1,19 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 import mainLogo from 'assets/butterlan-logo.svg';
 import { IconButton } from 'components/forms/icon-button';
 import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
 import { Link } from 'react-router-dom';
-import { getUser, isLoggedIn } from 'api/authentication';
+import { isLoggedIn } from 'api/authentication';
 import { useTranslation } from 'react-i18next';
+import { useUser } from 'hooks/useUser';
 
 export function Header() {
   const { t } = useTranslation();
   const { events } = useEvents('future');
   const { navigation } = useMainNavigation();
-  const [user, setUser] = useState(getUser());
- 
-  useEffect(() => {
-    window.addEventListener('loginout',((e) => {
-      setUser(getUser());
-    }));
-  }, []);
+  const { user } = useUser();
 
   return (
     <header className="wrapper">
@@ -27,7 +22,6 @@ export function Header() {
           <img src={mainLogo} style={{ width: '122px', height: '28px' }} alt="Butterlan Logo" />
         </Link>
         {events.map(({ id, attributes }) => {
-          console.log(attributes);
           return (
             <IconButton key={id} icon="chevrons-right" target={`/event/${attributes.slug}`}>
               <span>{attributes.title}</span>
