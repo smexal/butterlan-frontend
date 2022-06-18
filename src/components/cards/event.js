@@ -6,7 +6,7 @@ import { formatDate } from 'utils/date';
 
 export function CardEvent({ event }) {
   return (
-    <Link className="card event" to="/">
+    <Link className="card event" to={`/event/${event.slug}`}>
       <div className="inner">
         <div>
           <h3>{event.title}</h3>

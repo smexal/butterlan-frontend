@@ -27,8 +27,9 @@ export function Header() {
           <img src={mainLogo} style={{ width: '122px', height: '28px' }} alt="Butterlan Logo" />
         </Link>
         {events.map(({ id, attributes }) => {
+          console.log(attributes);
           return (
-            <IconButton key={id} icon="chevrons-right">
+            <IconButton key={id} icon="chevrons-right" target={`/event/${attributes.slug}`}>
               <span>{attributes.title}</span>
             </IconButton>
           );
