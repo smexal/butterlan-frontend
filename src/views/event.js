@@ -7,8 +7,6 @@ const Event = () => {
   let { slug } = useParams();
   const { event } = useSingleEvent({slug: slug});
 
-  console.log(event);
-
   return (  
   <div className="event">
     <div className="wrapper">

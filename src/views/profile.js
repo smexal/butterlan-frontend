@@ -1,4 +1,4 @@
-import { logout } from "api/authentication";
+import { logout } from "lib/authentication";
 import { IconButton } from "components/forms/icon-button";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from 'react-i18next';

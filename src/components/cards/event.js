@@ -3,9 +3,18 @@ import FeatherIcon from 'feather-icons-react';
 import { Link } from 'react-router-dom';
 import '../../theme/components/cards.scss';
 import { formatDate } from 'utils/date';
+import { useTranslation } from 'react-i18next';
+import { getTicketAmount } from 'lib/events';
+import { useEffect, useState } from 'react';
 
 export function CardEvent({ event }) {
-  console.log(event);
+  const { t } = useTranslation();
+  const [amount, setAmount] = useState(false);
+
+  useEffect(() => {
+    setAmount(getTicketAmount(event));
+  }, [event]);
+
   return (
     <Link className="card event" to={`/event/${event.slug}`}>
       <div className="inner">
@@ -15,7 +24,10 @@ export function CardEvent({ event }) {
             {formatDate(event.start, true)} - {formatDate(event.end, true)}
           </small>
         </div>
-        <small className="uppercase discreet">30 / 40 Teilnehmer</small>
+        <small className="uppercase discreet">
+        {event.participants.data.length > 0 ? <>{event.participants.data.length} / </> : <></>}
+        {amount ? `${amount} ${t('event.participants')}` : <></>}
+        </small>
       </div>
       <div className="right">
         <div className="image-area">

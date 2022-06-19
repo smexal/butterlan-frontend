@@ -6,7 +6,7 @@ import { toast } from 'react-toastify';
 
 import '../theme/views/login.scss';
 import { Link } from 'react-router-dom';
-import { login } from 'api/authentication';
+import { login } from 'lib/authentication';
 import { Message } from 'components/cards/message';
 import { useNavigate } from "react-router-dom";
 

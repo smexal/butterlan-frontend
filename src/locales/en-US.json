@@ -21,5 +21,8 @@
   "profile": {
     "logout": "Logout",
     "logout_success": "Logout successful"
+  },
+  "event": {
+    "participants": "Participants"
   }
 }

@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import '../theme/views/home.scss';
 
 const Home = () => {
-  const { events } = useEvents();
+  const { events } = useEvents({populate: true});
   const { t } = useTranslation();
 
   return (

@@ -1,4 +1,4 @@
-import { getUser } from 'api/authentication';
+import { getUser } from 'lib/authentication';
 import { useEffect, useState } from 'react';
 
 export function useUser() {

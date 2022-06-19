@@ -5,13 +5,13 @@ import { IconButton } from 'components/forms/icon-button';
 import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
 import { Link } from 'react-router-dom';
-import { isLoggedIn } from 'api/authentication';
+import { isLoggedIn } from 'lib/authentication';
 import { useTranslation } from 'react-i18next';
 import { useUser } from 'hooks/useUser';
 
 export function Header() {
   const { t } = useTranslation();
-  const { events } = useEvents('future');
+  const { events } = useEvents({type:  'future'});
   const { navigation } = useMainNavigation();
   const { user } = useUser();
 

@@ -6,7 +6,10 @@ import { subtractWeeks } from 'utils/date';
  * @param {*} type - past/future/all
  * @returns 
  */
-export function useEvents(type) {
+export function useEvents(attr = {
+  type: 'all', 
+  populate: false
+}) {
   const [events, setEvents] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, pageCount: 1, pageSize: 25, total: 1 });
 
@@ -16,16 +19,16 @@ export function useEvents(type) {
     function fetchEvents() {
       const minusWeeks = subtractWeeks(2);
       let filter = false;
-      if(type === 'future') {
+      if(attr.type === 'future') {
         filter = 'filters[start][$gte]=' + minusWeeks.toISOString();
-      } else if (type === 'past' ) {
+      } else if (attr.type === 'past' ) {
         filter = 'filters[start][$lte]=' + minusWeeks.toISOString();
       }
-      if (filter) {
-        filter += '&populate=logo'
+      if (filter && attr.populate) {
+        filter += '&populate=*'
       }
 
-      fetch('/api/events' + (filter ? '?' + filter : '?populate=logo'))
+      fetch('/api/events' + (filter ? '?' + filter : attr.populate ? '?populate=*' : ''))
         .then((data) => data.json())
         .then((responseData) => {
           if (!isMounted) {
@@ -43,7 +46,7 @@ export function useEvents(type) {
     return () => {
       isMounted = false;
     };
-  }, [pagination.page, type]);
+  }, [pagination.page, attr.type, attr.populate]);
 
   return { events, pagination, setPagination };
 }
