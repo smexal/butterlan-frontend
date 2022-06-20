@@ -6,6 +6,11 @@
   padding: sizes.$size-02x;
   border-radius: sizes.$size-border-radius;
 
+  &.line {
+    background-color: colors.$gray-000;
+    border: 1px solid colors.$gray-200;
+  }
+
   /** event card - primarely for home **/
   &.event {
     min-width: 49%;

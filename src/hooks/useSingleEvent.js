@@ -4,7 +4,7 @@ export function useSingleEvent({
   slug = false, 
   id = false
 }) {
-  const [event, setEvent] = useState({});
+  const [event, setEvent] = useState(false);
 
   useEffect(() => {
     let isMounted = true;
