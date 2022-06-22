@@ -1,14 +1,15 @@
 $base-size: 8;
 
-$size-01x: $base-size *  1px;        //   8
-$size-02x: $base-size *  2px;   //  16
-$size-03x: $base-size *  3px;   //  24
-$size-04x: $base-size *  4px;   //  32
-$size-05x: $base-size *  5px;   //  40
-$size-08x: $base-size *  8px;   //  64
-$size-12x: $base-size * 12px;   //  96
-$size-16x: $base-size * 16px;   // 128
-$size-24x: $base-size * 24px;   // 192
-$size-32x: $base-size * 32px;   // 256
+$size-00x: $base-size * 0.5px;   //   4
+$size-01x: $base-size *   1px;   //   8
+$size-02x: $base-size *   2px;   //  16
+$size-03x: $base-size *   3px;   //  24
+$size-04x: $base-size *   4px;   //  32
+$size-05x: $base-size *   5px;   //  40
+$size-08x: $base-size *   8px;   //  64
+$size-12x: $base-size *  12px;   //  96
+$size-16x: $base-size *  16px;   // 128
+$size-24x: $base-size *  24px;   // 192
+$size-32x: $base-size *  32px;   // 256
 
 $size-border-radius: 4px;

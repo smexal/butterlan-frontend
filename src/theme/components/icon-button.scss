@@ -30,6 +30,7 @@
     opacity: 20%;
     transition: colors.$transition-time;
     stroke: colors.$gray-900;
+    margin-left: sizes.$size-03x;
   }
 
   &:hover {

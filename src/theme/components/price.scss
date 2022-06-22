@@ -1,0 +1,13 @@
+@use '../sizes';
+
+.comp-price {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: sizes.$size-16x;
+
+  .h2 {
+    margin-bottom: 0;
+    margin-right: sizes.$size-01x;
+  }
+}

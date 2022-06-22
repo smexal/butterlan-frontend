@@ -14,11 +14,13 @@ p, .regular {
   line-height: 1.5rem;
   color: colors.$gray-900;
   font-family: $font;
+  max-width: 980px;
 }
 
 h1, .h1 {
   font-size: 2.2rem; // 38px
   font-weight: 800;
+  margin-bottom: sizes.$size-02x;
 }
 
 h2, .h2 {
