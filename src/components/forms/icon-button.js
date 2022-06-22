@@ -24,12 +24,11 @@ export function IconButton({
 
   return (
     <button className={`icon-button ${isLoading ? 'loading' : ''}`} onClick={onPress ? onPress : action}>
-      {!isLoading ? 
-      <>
-        {label ? <span>{label}</span> : <></>}
-        {children}
-        <FeatherIcon icon={icon} size={24} />
-      </> : <Loader />}
+      {isLoading ? <Loader /> : <></>}
+      {label ? <span>{label}</span> : <></>}
+      {children}
+      <FeatherIcon icon={icon} size={24} />
+      
     </button>
   );
 }

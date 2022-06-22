@@ -27,6 +27,11 @@
   },
   "article": {
     "available": "{{stock}}x Available",
-    "add_to_cart": "Add to cart"
+    "add_to_cart": "Add to cart",
+    "add_success": "New Article in Cart"
+  },
+  "cart": {
+    "title": "Cart",
+    "clear": "clear cart"
   }
 }

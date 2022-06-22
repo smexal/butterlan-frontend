@@ -5,6 +5,8 @@ import { useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Price } from 'components/misc/price';
 import { IconButton } from 'components/forms/icon-button';
+import { addToCart } from 'lib/cart';
+import { toast } from 'react-toastify';
 
 import '../../theme/components/cards.scss';
 
@@ -14,8 +16,19 @@ export function Article({
 }) {
   const [icon, setIcon] = useState(false);
   const { t } = useTranslation();
-
-  console.log(data);
+  const [isLoading, setIsLoading] = useState(false);
+  
+  const __addToCart = () => {
+    if(! isLoading) {
+      setIsLoading(true);
+      addToCart(data);
+      
+      setTimeout(() => {
+        toast.success(t('article.add_success'));
+        setIsLoading(false);
+      }, 1000);
+    }
+  }
 
   useEffect(() => {
     switch (data.attributes.category) {
@@ -38,7 +51,7 @@ export function Article({
         </div>
         <div className="texts">
           <h2>{data.attributes.title}</h2>
-          <p className="discreet">{data.attributes.description}</p>
+          {data.attributes.description ? <p className="discreet">{data.attributes.description}</p> : <></> }
         </div>
       </div>
       <div className="meta">
@@ -48,7 +61,7 @@ export function Article({
         </Trans>
         </small>
         <Price value={data.attributes.price} />
-        <IconButton icon={'shopping-bag'} label={t('article.add_to_cart')} />
+        <IconButton icon={'shopping-bag'} label={t('article.add_to_cart')} onPress={__addToCart} isLoading={isLoading} />
       </div>
     </div>
   );

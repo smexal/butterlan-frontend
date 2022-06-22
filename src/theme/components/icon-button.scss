@@ -24,6 +24,21 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    overflow: hidden;
+    position: relative;
+
+    .loader {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin-top: -12px;
+      margin-left: -12px;
+    }
+
+    > span, > svg {
+      position: relative;
+      top: 1000px;
+    }
   }
 
   svg {

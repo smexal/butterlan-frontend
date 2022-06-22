@@ -27,6 +27,11 @@
   },
   "article": {
     "available": "{{stock}}x verfügbar",
-    "add_to_cart": "In den Warenkorb"
+    "add_to_cart": "In den Warenkorb",
+    "add_success": "Neuen Artikel im Warenkorb"
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "clear": "Warenkorb leeren"
   }
 }

@@ -12,6 +12,7 @@ import DynamicPage from 'views/dynamic-page';
 import Login from 'views/login';
 import Profile from 'views/profile';
 import Event from 'views/event';
+import Cart from 'views/cart';
 
 const App = () =>  {
   return (
@@ -23,6 +24,7 @@ const App = () =>  {
         <Route path="event/:slug" element={<Event />} />
         <Route path="login" element={<Login />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="cart" element={<Cart />} />
         <Route path="design-system" element={<DesignSystem />} />
       </Routes>
       <ToastContainer
