@@ -63,46 +63,4 @@
       }
     }
   }
-
-  &.article {
-    padding: sizes.$size-03x;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: sizes.$size-02x;
-
-    > div {
-      display: flex;
-      align-items: center;
-    }
-
-    .category {
-      background-color: colors.$gray-200;
-      border-radius: sizes.$size-border-radius;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: sizes.$size-03x;
-      margin-right: sizes.$size-02x;
-
-      svg {
-        stroke: colors.$color-primary-default;
-      }
-    }
-    h2 {
-      margin-bottom: sizes.$size-00x;
-    }
-
-    .meta {
-      display: flex;
-
-      > * {
-        margin-right: sizes.$size-02x;
-
-        &.stock {
-          color: colors.$color-primary-default;
-        }
-      }
-    }
-  }
 }

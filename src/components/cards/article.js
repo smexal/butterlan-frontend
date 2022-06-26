@@ -8,7 +8,7 @@ import { IconButton } from 'components/forms/icon-button';
 import { addToCart } from 'lib/cart';
 import { toast } from 'react-toastify';
 
-import '../../theme/components/cards.scss';
+import '../../theme/components/card-article.scss';
 
 
 export function Article({
@@ -45,24 +45,34 @@ export function Article({
   }, [data]);
 
   return (
-    <div className={`card line article`}>
+    <div className={`card line article card-${type}`}>
       <div>
         <div className="category">
             {icon}
         </div>
         <div className="texts">
-          <h2>{data.attributes.title}</h2>
-          {data.attributes.description ? <p className="discreet">{data.attributes.description}</p> : <></> }
+          {type === "buy" ? <h2>{data.attributes.title}</h2> : <h3>{data.attributes.title}</h3>}
+          {type === "buy" 
+            ? data.attributes.description 
+              ? <p className="discreet">{data.attributes.description}</p> 
+          : <></> : <></>}
+          {type === "cart" ? <Price value={data.attributes.price} /> : <></>}
         </div>
       </div>
       <div className="meta">
-        <small className="stock strong">
-        <Trans i18nKey="article.available">
-          {{ stock: data.attributes.stock }}x Available
-        </Trans>
-        </small>
+        {type === "buy" ?
+          <small className="stock strong">
+            <Trans i18nKey="article.available">
+              {{ stock: data.attributes.stock }}x Available
+            </Trans>
+          </small>
+          : <></>
+        }
         <Price value={data.attributes.price} />
-        <IconButton icon={'shopping-bag'} label={t('article.add_to_cart')} onPress={__addToCart} isLoading={isLoading} />
+        {type === "buy" 
+          ? <IconButton icon={'shopping-bag'} label={t('article.add_to_cart')} onPress={__addToCart} isLoading={isLoading} /> 
+          : <></>
+        }
       </div>
     </div>
   );

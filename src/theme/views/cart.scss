@@ -1,0 +1,7 @@
+@use "../sizes";
+
+.view.cart {
+  .items {
+    margin-top: sizes.$size-04x;
+  }
+}
