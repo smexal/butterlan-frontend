@@ -32,6 +32,7 @@
   },
   "cart": {
     "title": "Warenkorb",
-    "clear": "Warenkorb leeren"
+    "clear": "Warenkorb leeren",
+    "empty": "Dein Warenkorb ist leer"
   }
 }

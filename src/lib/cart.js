@@ -1,3 +1,20 @@
+import { useEffect, useState } from "react";
+
+export function useCart() {
+  const [cart, setCart] = useState([])
+
+  useEffect(() => {
+    const _getCart = async () => {
+      const _cart = await getCart();
+      setCart(_cart);
+    }
+    _getCart();
+  }, []);
+
+  return cart;
+}
+
+
 export function addToCart(article) {
   let cart = getCart();
   if(cart) {
@@ -14,7 +31,7 @@ export function addToCart(article) {
       cart.push({
         amount: 1,
         id: article.id,
-        article: article.attributes
+        attributes: article.attributes
       })
     }
   } else {
@@ -22,7 +39,7 @@ export function addToCart(article) {
       {
         amount: 1,
         id: article.id,
-        article: article.attributes
+        attributes: article.attributes
       }
     ];
   }
@@ -34,7 +51,7 @@ export function getCart() {
   if(cart) {
     return JSON.parse(cart);
   }
-  return;
+  return [];
 }
 
 export function clearCart() {
@@ -43,5 +60,4 @@ export function clearCart() {
 
 export function saveCart(cart) {
   localStorage.setItem('cart', JSON.stringify(cart));
-  console.log(cart);
 }

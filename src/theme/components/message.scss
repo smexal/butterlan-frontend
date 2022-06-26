@@ -2,7 +2,7 @@
 @use '../colors';
 
 .card.message {
-  margin-bottom: sizes.$size-02x;
+  margin: sizes.$size-02x 0;
   font-weight: 700;
   display: flex;
   align-items: center;

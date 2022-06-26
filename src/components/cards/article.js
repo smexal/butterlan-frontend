@@ -12,7 +12,8 @@ import '../../theme/components/cards.scss';
 
 
 export function Article({
-  data = {}
+  data = {},
+  type = "buy"
 }) {
   const [icon, setIcon] = useState(false);
   const { t } = useTranslation();

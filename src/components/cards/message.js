@@ -8,8 +8,10 @@ export function Message({
   type = 'error'
 }) {
   let icon = <></>;
-  if(type === 'error') {
-    icon = <FeatherIcon icon={"alert-triangle"} size={18} />
+  switch (type) {
+    case 'error': icon = <FeatherIcon icon={"alert-triangle"} size={18} />; break;
+    case 'info' : icon = <FeatherIcon icon={"info"} size={18} />; break;
+    default: icon = <FeatherIcon icon={"help-circle"} size={18} />; break;
   }
 
   return (
