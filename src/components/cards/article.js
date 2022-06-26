@@ -9,6 +9,7 @@ import { addToCart } from 'lib/cart';
 import { toast } from 'react-toastify';
 
 import '../../theme/components/card-article.scss';
+import { InputAmount } from 'components/forms/input-amount';
 
 
 export function Article({
@@ -68,11 +69,19 @@ export function Article({
           </small>
           : <></>
         }
-        <Price value={data.attributes.price} />
         {type === "buy" 
-          ? <IconButton icon={'shopping-bag'} label={t('article.add_to_cart')} onPress={__addToCart} isLoading={isLoading} /> 
+          ? <>
+              <Price value={data.attributes.price} />
+              <IconButton icon={'shopping-bag'} label={t('article.add_to_cart')} onPress={__addToCart} isLoading={isLoading} /> 
+            </>
           : <></>
         }
+        {type === "cart" ?
+          <>
+            <InputAmount amount={data.amount} id={data.id} />
+            <Price value={data.attributes.price * data.amount} />
+          </>
+        : <></>}
       </div>
     </div>
   );
