@@ -2,16 +2,18 @@ import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 import '../../theme/components/message.scss';
 
-
-export function Message({
-  message = '',
-  type = 'error'
-}) {
+export function Message({ message = '', type = 'error' }) {
   let icon = <></>;
   switch (type) {
-    case 'error': icon = <FeatherIcon icon={"alert-triangle"} size={18} />; break;
-    case 'info' : icon = <FeatherIcon icon={"info"} size={18} />; break;
-    default: icon = <FeatherIcon icon={"help-circle"} size={18} />; break;
+    case 'error':
+      icon = <FeatherIcon icon={'alert-triangle'} size={18} />;
+      break;
+    case 'info':
+      icon = <FeatherIcon icon={'info'} size={18} />;
+      break;
+    default:
+      icon = <FeatherIcon icon={'help-circle'} size={18} />;
+      break;
   }
 
   return (
@@ -22,4 +24,3 @@ export function Message({
 }
 
 Message.displayName = 'Message';
-

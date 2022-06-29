@@ -5,9 +5,9 @@ export function useUser() {
   const [user, setUser] = useState(getUser());
 
   useEffect(() => {
-    window.addEventListener('loginout',((e) => {
+    window.addEventListener('loginout', () => {
       setUser(getUser());
-    }));
+    });
   }, []);
 
   return { user };

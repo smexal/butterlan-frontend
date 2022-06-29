@@ -43,5 +43,11 @@
       "last 1 safari version"
     ]
   },
-  "proxy": "http://localhost:1338"
+  "proxy": "http://localhost:1338",
+  "devDependencies": {
+    "babel-eslint": "^10.1.0",
+    "eslint-config-prettier": "^8.5.0",
+    "eslint-plugin-prettier": "^4.1.0",
+    "prettier": "^2.7.1"
+  }
 }

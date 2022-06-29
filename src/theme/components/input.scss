@@ -2,6 +2,16 @@
 @use "../colors";
 @use "../typography";
 
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+input[type=number] {
+    -moz-appearance:textfield; /* Firefox */
+}
+
 .small-label {
   @extend .small;
   top: sizes.$size-01x;
@@ -45,6 +55,19 @@
 
     &.has-data + label, &:focus + label {
       @extend .small-label;
+    }
+  }
+
+  &.amount {
+    button {
+      height: sizes.$size-04x;
+      width: sizes.$size-04x;
+      background: colors.$gray-200;
+      border: none;
+
+      svg {
+        stroke: colors.$color-primary-default;
+      }
     }
   }
 }

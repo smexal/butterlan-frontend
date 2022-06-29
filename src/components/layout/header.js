@@ -11,7 +11,7 @@ import { useUser } from 'hooks/useUser';
 
 export function Header() {
   const { t } = useTranslation();
-  const { events } = useEvents({type:  'future'});
+  const { events } = useEvents({ type: 'future' });
   const { navigation } = useMainNavigation();
   const { user } = useUser();
 
@@ -19,11 +19,18 @@ export function Header() {
     <header className="wrapper">
       <nav className="nav">
         <Link className="logo" to="/">
-          <img src={mainLogo} style={{ width: '122px', height: '28px' }} alt="Butterlan Logo" />
+          <img
+            src={mainLogo}
+            style={{ width: '122px', height: '28px' }}
+            alt="Butterlan Logo"
+          />
         </Link>
         {events.map(({ id, attributes }) => {
           return (
-            <IconButton key={id} icon="chevrons-right" target={`/event/${attributes.slug}`}>
+            <IconButton
+              key={id}
+              icon="chevrons-right"
+              target={`/event/${attributes.slug}`}>
               <span>{attributes.title}</span>
             </IconButton>
           );
@@ -32,14 +39,22 @@ export function Header() {
       <div className="right">
         {navigation.map(({ id, title, path }) => {
           return (
-            <Link to={`/c/${path}`} key={id}>{title}</Link>
+            <Link to={`/c/${path}`} key={id}>
+              {title}
+            </Link>
           );
         })}
         <div className="vertical-line" />
-        {isLoggedIn() ? <Link to="/profile"><span>{user.username}</span> <FeatherIcon icon="user" size={18} /></Link>: <Link to="/login">{t('header.login')}</Link>}
+        {isLoggedIn() ? (
+          <Link to="/profile">
+            <span>{user.username}</span> <FeatherIcon icon="user" size={18} />
+          </Link>
+        ) : (
+          <Link to="/login">{t('header.login')}</Link>
+        )}
         <div className="vertical-line" />
         <Link to="/cart">
-          <FeatherIcon icon="shopping-bag" size={18} />
+          <FeatherIcon icon="shopping-cart" size={18} />
         </Link>
         <div className="vertical-line" />
         <Link to="/notification">

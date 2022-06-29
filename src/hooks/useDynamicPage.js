@@ -9,7 +9,7 @@ export function useDynamicPage(path) {
       fetch('/api/navigation/render/1?path=/' + path)
         .then((data) => data.json())
         .then((responseData) => {
-          if(typeof responseData[0] === 'undefined') {
+          if (typeof responseData[0] === 'undefined') {
             return;
           }
           fetch('/api/pages/' + responseData[0].related.id + '?populate=*')

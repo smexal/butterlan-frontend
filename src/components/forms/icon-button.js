@@ -1,17 +1,17 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
-import "../../theme/components/icon-button.scss";
+import '../../theme/components/icon-button.scss';
 import { Loader } from 'components/misc/loader';
 
 export function IconButton({
   icon = 'arrow-right',
-  target = false, 
+  target = false,
   onPress = false,
   isLoading = false,
   label = false,
-  children
+  children,
 }) {
   let navigate = useNavigate();
   const action = () => {
@@ -20,15 +20,16 @@ export function IconButton({
     } else {
       console.warn('no target for button');
     }
-  }
+  };
 
   return (
-    <button className={`icon-button ${isLoading ? 'loading' : ''}`} onClick={onPress ? onPress : action}>
+    <button
+      className={`icon-button ${isLoading ? 'loading' : ''}`}
+      onClick={onPress ? onPress : action}>
       {isLoading ? <Loader /> : <></>}
       {label ? <span>{label}</span> : <></>}
       {children}
       <FeatherIcon icon={icon} size={24} />
-      
     </button>
   );
 }

@@ -8,9 +8,11 @@ export function Input({
   label = false,
   data = '',
   type = 'text',
-  onChange = () => { console.warn('no input handler') },
+  onChange = () => {
+    console.warn('no input handler');
+  },
 }) {
-  if(id === false) {
+  if (id === false) {
     console.warn('input field without id');
     return;
   }
@@ -20,11 +22,11 @@ export function Input({
       {icon ? <FeatherIcon icon={icon} size={22} /> : <></>}
       <input
         type={type}
-        onChange={onChange} 
-        name={id} 
-        id={id} 
-        value={data} 
-        className={data.length > 0 ? 'has-data' : ''} 
+        onChange={onChange}
+        name={id}
+        id={id}
+        value={data}
+        className={data.length > 0 ? 'has-data' : ''}
       />
       {label ? <label htmlFor={id}>{label}</label> : <></>}
     </div>

@@ -1,9 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function useSingleEvent({
-  slug = false, 
-  id = false
-}) {
+export function useSingleEvent({ slug = false, id = false }) {
   const [event, setEvent] = useState(false);
 
   useEffect(() => {
@@ -11,7 +8,7 @@ export function useSingleEvent({
 
     function fetchEvent() {
       let query = '/api/events';
-      if(slug) {
+      if (slug) {
         query += '?filters[slug]=' + slug + '&populate=*';
       } else if (id) {
         query += '/' + id + '&populate=*';
