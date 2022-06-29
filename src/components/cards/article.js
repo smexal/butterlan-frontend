@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Price } from 'components/misc/price';
 import { IconButton } from 'components/forms/icon-button';
-import { addToCart } from 'lib/cart';
+import { addToCart, removeFromFromCart, setToCartValue } from 'lib/cart';
 import { toast } from 'react-toastify';
 
 import '../../theme/components/card-article.scss';
@@ -25,6 +25,16 @@ export function Article({ data = {}, type = 'buy' }) {
         toast.success(t('article.add_success'));
         setIsLoading(false);
       }, 1000);
+    }
+  };
+
+  const __onCartAmountChange = (change) => {
+    if (change === '+1') {
+      addToCart(data);
+    } else if (change === '-1') {
+      removeFromFromCart(data);
+    } else {
+      setToCartValue(data, change);
     }
   };
 
@@ -87,7 +97,11 @@ export function Article({ data = {}, type = 'buy' }) {
         )}
         {type === 'cart' ? (
           <>
-            <InputAmount amount={data.amount} id={data.id} />
+            <InputAmount
+              amount={data.amount}
+              id={data.id}
+              onChange={__onCartAmountChange}
+            />
             <Price value={data.attributes.price * data.amount} />
           </>
         ) : (

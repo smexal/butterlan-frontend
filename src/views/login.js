@@ -1,3 +1,4 @@
+import React from 'react';
 import { Input } from 'components/forms/input';
 import { IconButton } from 'components/forms/icon-button';
 import { useState } from 'react';
@@ -8,7 +9,7 @@ import '../theme/views/login.scss';
 import { Link } from 'react-router-dom';
 import { login } from 'lib/authentication';
 import { Message } from 'components/cards/message';
-import { useNavigate } from "react-router-dom";
+import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
   const [formData, setFormData] = useState({
@@ -21,23 +22,23 @@ const Login = () => {
   let navigate = useNavigate();
 
   const updateForm = (event) => {
-    let data = {...formData};
-    if(event.target.id === "email") {
+    let data = { ...formData };
+    if (event.target.id === 'email') {
       data.email = event.target.value;
     }
-    if(event.target.id === "password") {
+    if (event.target.id === 'password') {
       data.password = event.target.value;
     }
     setFormData(data);
-  }
+  };
 
   const sendLoginForm = async (event) => {
-    if(! isLoading) {
+    if (!isLoading) {
       setIsLoading(true);
       event.preventDefault();
       const success = await login(formData.email, formData.password);
       setIsLoading(false);
-      if(!success) {
+      if (!success) {
         setShowError(true);
       } else {
         navigate('/');
@@ -45,7 +46,7 @@ const Login = () => {
         setShowError(false);
       }
     }
-  }
+  };
 
   return (
     <div className="login wrapper center-flex">
@@ -53,14 +54,14 @@ const Login = () => {
         <h2>{t('login.title')}</h2>
         {showError ? <Message message={t('login.error')} /> : <></>}
         <form onSubmit={sendLoginForm}>
-          <Input 
+          <Input
             id="email"
             label={t('base.email_or_username')}
             onChange={updateForm}
             data={formData.email}
             icon="mail"
           />
-          <Input 
+          <Input
             id="password"
             label={t('base.password')}
             onChange={updateForm}
@@ -70,7 +71,10 @@ const Login = () => {
           />
           <div className="spaced-flex vertical-center">
             <Link to="/recover">{t('login.recover_login')}</Link>
-            <IconButton icon="chevron-right" onPress={sendLoginForm} isLoading={isLoading}>
+            <IconButton
+              icon="chevron-right"
+              onPress={sendLoginForm}
+              isLoading={isLoading}>
               <span>{t('base.login')}</span>
             </IconButton>
           </div>

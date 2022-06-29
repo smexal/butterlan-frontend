@@ -1,15 +1,15 @@
-@use "../sizes";
-@use "../colors";
-@use "../typography";
+@use '../sizes';
+@use '../colors';
+@use '../typography';
 
 input::-webkit-outer-spin-button,
 input::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+  -webkit-appearance: none;
+  margin: 0;
 }
 
-input[type=number] {
-    -moz-appearance:textfield; /* Firefox */
+input[type='number'] {
+  -moz-appearance: textfield; /* Firefox */
 }
 
 .small-label {
@@ -21,7 +21,7 @@ input[type=number] {
 .input-container {
   position: relative;
   margin-bottom: sizes.$size-02x;
-  
+
   label {
     position: absolute;
     pointer-events: none;
@@ -31,7 +31,7 @@ input[type=number] {
     color: colors.$gray-600;
   }
 
-  svg {
+  > svg {
     position: absolute;
     right: sizes.$size-02x;
     stroke: colors.$gray-400;
@@ -48,25 +48,58 @@ input[type=number] {
 
     @extend .regular;
 
-    &:focus, &:focus-visible {
+    &:focus,
+    &:focus-visible {
       outline: none;
       border-color: colors.$color-primary-default;
     }
 
-    &.has-data + label, &:focus + label {
+    &.has-data + label,
+    &:focus + label {
       @extend .small-label;
     }
   }
 
   &.amount {
+    position: relative;
+    margin: 0;
+
+    input {
+      text-align: center;
+      line-height: sizes.$size-02x;
+      padding: sizes.$size-02x;
+      width: 160px;
+      font-weight: 700;
+    }
+
     button {
       height: sizes.$size-04x;
       width: sizes.$size-04x;
       background: colors.$gray-200;
       border: none;
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      top: 50%;
+      margin-top: - sizes.$size-02x;
+      transition: 150ms;
+      transition-timing-function: ease-out;
+      cursor: pointer;
+
+      &:active {
+        transform: scale(0.85);
+      }
+
+      &.minus {
+        left: sizes.$size-01x;
+      }
+      &.plus {
+        right: sizes.$size-01x;
+      }
 
       svg {
-        stroke: colors.$color-primary-default;
+        stroke: colors.$gray-600;
       }
     }
   }

@@ -1,3 +1,5 @@
+import React from 'react';
+
 import { Article } from 'components/cards/article';
 import { useSingleEvent } from 'hooks/useSingleEvent';
 import { useParams } from 'react-router-dom';
@@ -6,27 +8,37 @@ import '../theme/views/event.scss';
 
 const Event = () => {
   let { slug } = useParams();
-  const { event } = useSingleEvent({slug: slug});
+  const { event } = useSingleEvent({ slug: slug });
 
-  return ( event ? 
+  return event ? (
     <div className="event">
       <div className="wrapper">
         <h1>
           {event.title}
-          {event.motto ? <><br /><span className="highlight">{event.motto}</span></> : <></>}
+          {event.motto ? (
+            <>
+              <br />
+              <span className="highlight">{event.motto}</span>
+            </>
+          ) : (
+            <></>
+          )}
         </h1>
-        <p className="discreet">
-          {event.description}
-        </p>
+        <p className="discreet">{event.description}</p>
         <div className="tickets">
-        {"data" in event.tickets ? event.tickets.data.map(buyable_ticket => {
-          return (<Article key={buyable_ticket.id} data={buyable_ticket} />)
-        }) : <></>}
+          {'data' in event.tickets ? (
+            event.tickets.data.map((buyable_ticket) => {
+              return <Article key={buyable_ticket.id} data={buyable_ticket} />;
+            })
+          ) : (
+            <></>
+          )}
         </div>
       </div>
-    </div> 
-  : <></>
-  )
+    </div>
+  ) : (
+    <></>
+  );
 };
 
 export default Event;

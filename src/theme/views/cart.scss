@@ -1,6 +1,13 @@
-@use "../sizes";
+@use '../sizes';
 
 .view.cart {
+  .header {
+    margin-top: sizes.$size-05x;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
   .items {
     margin-top: sizes.$size-04x;
   }

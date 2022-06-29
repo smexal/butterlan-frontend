@@ -1,3 +1,5 @@
+import React from 'react';
+
 import './theme/reset.scss';
 import 'react-toastify/dist/ReactToastify.min.css';
 import './theme/main.scss';
@@ -14,7 +16,7 @@ import Profile from 'views/profile';
 import Event from 'views/event';
 import Cart from 'views/cart';
 
-const App = () =>  {
+const App = () => {
   return (
     <div className="App">
       <Header />
@@ -27,12 +29,9 @@ const App = () =>  {
         <Route path="cart" element={<Cart />} />
         <Route path="design-system" element={<DesignSystem />} />
       </Routes>
-      <ToastContainer
-        position="bottom-right"
-        theme="dark"
-      />
+      <ToastContainer position="bottom-right" theme="dark" />
     </div>
   );
-}
+};
 
 export default App;

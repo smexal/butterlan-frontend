@@ -1,14 +1,16 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 import '../../theme/components/input.scss';
+import { useState } from 'react';
 
 export function InputAmount({
   id = false,
-  amount = '',
-  onChange = () => {
-    console.warn('no input handler');
+  amount = 0,
+  onChange = (change) => {
+    console.warn('handle amount "change" - missing', change);
   },
 }) {
+  const [number, setNumber] = useState(amount);
   if (id === false) {
     console.warn('input field without id');
     return;
@@ -16,19 +18,34 @@ export function InputAmount({
 
   return (
     <div className="input-container amount">
-      <button className="minus">
+      <button
+        className="minus"
+        onClick={() => {
+          let num = number - 1;
+          setNumber(num);
+          onChange('-1');
+        }}>
         <FeatherIcon icon={'minus-circle'} size={18} />
       </button>
       <input
         type="number"
-        onChange={onChange}
+        onChange={(event) => {
+          setNumber(event.target.value);
+          onChange(event.target.value);
+        }}
         name={id}
         id={id}
-        value={amount}
-        className={amount.length > 0 ? 'has-data' : ''}
+        value={number}
+        className={number.length > 0 ? 'has-data' : ''}
       />
-      <button className="plus">
-        <FeatherIcon icon={'minus-circle'} size={18} />
+      <button
+        className="plus"
+        onClick={() => {
+          onChange('+1');
+          let num = number + 1;
+          setNumber(num);
+        }}>
+        <FeatherIcon icon={'plus-circle'} size={18} />
       </button>
     </div>
   );
