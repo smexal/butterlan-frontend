@@ -33,6 +33,8 @@
   "cart": {
     "title": "Cart",
     "clear": "clear cart",
-    "empty": "Your cart is empty"
+    "empty": "Your cart is empty",
+    "subtotal": "Subtotal",
+    "checkout": "to checkout"
   }
 }

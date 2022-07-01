@@ -1,14 +1,38 @@
 @use '../sizes';
 
 .view.cart {
+  position: relative;
+
   .header {
     margin-top: sizes.$size-05x;
     display: flex;
     align-items: center;
     justify-content: space-between;
+
+    .actions {
+      display: flex;
+
+      > * {
+        margin-left: sizes.$size-02x;
+      }
+    }
   }
 
   .items {
     margin-top: sizes.$size-04x;
+  }
+
+  .subtotal {
+    position: absolute;
+    right: 0;
+    display: flex;
+    align-items: center;
+    margin-top: sizes.$size-02x;
+    margin-right: sizes.$size-05x;
+
+    h3 {
+      margin-bottom: 0;
+      margin-right: sizes.$size-04x;
+    }
   }
 }

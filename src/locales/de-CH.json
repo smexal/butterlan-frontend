@@ -33,6 +33,8 @@
   "cart": {
     "title": "Warenkorb",
     "clear": "Warenkorb leeren",
-    "empty": "Dein Warenkorb ist leer"
+    "empty": "Dein Warenkorb ist leer",
+    "subtotal": "Zwischensumme",
+    "checkout": "Zur Kasse"
   }
 }

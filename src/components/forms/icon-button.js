@@ -11,6 +11,7 @@ export function IconButton({
   onPress = false,
   isLoading = false,
   label = false,
+  type = 'default',
   children,
 }) {
   let navigate = useNavigate();
@@ -24,7 +25,7 @@ export function IconButton({
 
   return (
     <button
-      className={`icon-button ${isLoading ? 'loading' : ''}`}
+      className={`icon-button ${type} ${isLoading ? 'loading' : ''}`}
       onClick={onPress ? onPress : action}>
       {isLoading ? <Loader /> : <></>}
       {label ? <span>{label}</span> : <></>}

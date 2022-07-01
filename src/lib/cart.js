@@ -19,6 +19,15 @@ export function useCart() {
   return cart;
 }
 
+export function getCartTotal() {
+  let cart = getCart();
+  let total = 0;
+  cart.forEach((value) => {
+    total += value.amount * value.attributes.price;
+  });
+  return total;
+}
+
 export function addToCart(article) {
   let cart = getCart();
   if (cart) {

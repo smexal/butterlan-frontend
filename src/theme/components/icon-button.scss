@@ -20,6 +20,23 @@
 
   @extend .strong;
 
+  &.prominent {
+    background-color: colors.$color-primary-default;
+    color: colors.$gray-900;
+
+    &:hover {
+      > svg {
+        stroke: colors.$gray-900;
+        opacity: 1;
+      }
+    }
+
+    > svg {
+      stroke: colors.$gray-900;
+      opacity: 0.8;
+    }
+  }
+
   &.loading {
     display: flex;
     justify-content: center;
