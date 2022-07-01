@@ -5,7 +5,7 @@ import { useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
 import { Price } from 'components/misc/price';
 import { IconButton } from 'components/forms/icon-button';
-import { addToCart, removeFromFromCart, setToCartValue } from 'lib/cart';
+import { addToCart, setCartArticleAmount } from 'lib/cart';
 import { toast } from 'react-toastify';
 
 import '../../theme/components/card-article.scss';
@@ -30,11 +30,11 @@ export function Article({ data = {}, type = 'buy' }) {
 
   const __onCartAmountChange = (change) => {
     if (change === '+1') {
-      addToCart(data);
+      setCartArticleAmount(data, data.amount + 1);
     } else if (change === '-1') {
-      removeFromFromCart(data);
+      setCartArticleAmount(data, data.amount - 1);
     } else {
-      setToCartValue(data, change);
+      setCartArticleAmount(data, change);
     }
   };
 

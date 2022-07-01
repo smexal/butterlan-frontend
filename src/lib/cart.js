@@ -50,7 +50,7 @@ export function addToCart(article) {
   saveCart(cart);
 }
 
-export function setToCartValue(article, value) {
+export function setCartArticleAmount(article, value) {
   let cart = getCart();
   if (cart) {
     // eslint-disable-next-line array-callback-return
@@ -66,36 +66,9 @@ export function setToCartValue(article, value) {
         return true;
       }
     });
-    if (!articleAlreadyInCart) {
+    if (!articleAlreadyInCart && value > 0) {
       cart.push({
         amount: value,
-        id: article.id,
-        attributes: article.attributes,
-      });
-    }
-  }
-  saveCart(cart);
-}
-
-export function removeFromFromCart(article) {
-  let cart = getCart();
-  if (cart) {
-    // eslint-disable-next-line array-callback-return
-    let articleAlreadyInCart = cart.find((o, i) => {
-      if (o.id === article.id) {
-        let itemInc = cart[i];
-        itemInc.amount -= 1;
-        if (itemInc.amount === 0) {
-          cart.splice(i, 1);
-        } else {
-          cart[i] = itemInc;
-        }
-        return true;
-      }
-    });
-    if (!articleAlreadyInCart) {
-      cart.push({
-        amount: 1,
         id: article.id,
         attributes: article.attributes,
       });
