@@ -96,6 +96,7 @@ export function getCart() {
 
 export function clearCart() {
   localStorage.removeItem('cart');
+  window.dispatchEvent(new Event('cartUpdate'));
 }
 
 export function saveCart(cart) {
