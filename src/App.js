@@ -15,6 +15,7 @@ import Login from 'views/login';
 import Profile from 'views/profile';
 import Event from 'views/event';
 import Cart from 'views/cart';
+import Checkout from 'views/checkout';
 
 const App = () => {
   return (
@@ -27,6 +28,7 @@ const App = () => {
         <Route path="login" element={<Login />} />
         <Route path="profile" element={<Profile />} />
         <Route path="cart" element={<Cart />} />
+        <Route path="checkout" element={<Checkout />} />
         <Route path="design-system" element={<DesignSystem />} />
       </Routes>
       <ToastContainer position="bottom-right" theme="dark" />

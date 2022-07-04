@@ -4,13 +4,19 @@ import { Message } from 'components/cards/message';
 import { IconButton } from 'components/forms/icon-button';
 import { clearCart, getCartTotal, useCart } from 'lib/cart';
 import { useTranslation } from 'react-i18next';
+import { Price } from 'components/misc/price';
+import { useNavigate } from 'react-router-dom';
 
 import '../theme/views/cart.scss';
-import { Price } from 'components/misc/price';
 
 const Cart = () => {
   const { t } = useTranslation();
   const cart = useCart();
+  let navigate = useNavigate();
+
+  const toCheckout = () => {
+    navigate('/checkout');
+  };
 
   return (
     <div className="wrapper view cart">
@@ -24,7 +30,7 @@ const Cart = () => {
               label={t('cart.clear')}
             />
             <IconButton
-              onPress={clearCart}
+              onPress={toCheckout}
               icon="arrow-right"
               label={t('cart.checkout')}
               type="prominent"

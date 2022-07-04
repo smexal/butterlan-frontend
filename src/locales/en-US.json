@@ -36,5 +36,8 @@
     "empty": "Your cart is empty",
     "subtotal": "Subtotal",
     "checkout": "to checkout"
+  },
+  "checkout": {
+    "title": "Kasse"
   }
 }

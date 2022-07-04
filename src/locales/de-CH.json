@@ -36,5 +36,8 @@
     "empty": "Dein Warenkorb ist leer",
     "subtotal": "Zwischensumme",
     "checkout": "Zur Kasse"
+  },
+  "checkout": {
+    "title": "Kasse"
   }
 }
