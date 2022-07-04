@@ -1,11 +1,12 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 import { Link } from 'react-router-dom';
-import '../../theme/components/cards.scss';
 import { formatDate } from 'utils/date';
 import { useTranslation } from 'react-i18next';
 import { getTicketAmount } from 'lib/events';
 import { useEffect, useState } from 'react';
+
+import '../../theme/components/cards.scss';
 
 export function CardEvent({ event }) {
   const { t } = useTranslation();
