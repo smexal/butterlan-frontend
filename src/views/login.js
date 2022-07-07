@@ -4,6 +4,7 @@ import { IconButton } from 'components/forms/icon-button';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';
+import { useSearchParams } from 'react-router-dom';
 
 import '../theme/views/login.scss';
 import { Link } from 'react-router-dom';
@@ -12,6 +13,7 @@ import { Message } from 'components/cards/message';
 import { useNavigate } from 'react-router-dom';
 
 const Login = () => {
+  const [searchParams] = useSearchParams();
   const [formData, setFormData] = useState({
     email: '',
     password: '',
@@ -41,7 +43,11 @@ const Login = () => {
       if (!success) {
         setShowError(true);
       } else {
-        navigate('/');
+        if (searchParams.get('back')) {
+          navigate(decodeURIComponent(searchParams.get('back')));
+        } else {
+          navigate('/');
+        }
         toast.success(t('login.success'));
         setShowError(false);
       }

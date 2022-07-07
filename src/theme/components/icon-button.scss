@@ -35,6 +35,12 @@
       stroke: colors.$gray-900;
       opacity: 0.8;
     }
+
+    &.loading {
+      .loader, .loader:after {
+        border-color: colors.$gray-900;
+      }
+    }
   }
 
   &.loading {

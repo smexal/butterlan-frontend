@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { getBearer } from './authentication';
 
 export function useCart() {
   const [cart, setCart] = useState([]);
@@ -125,4 +126,26 @@ export function clearCart() {
 export function saveCart(cart) {
   localStorage.setItem('cart', JSON.stringify(cart));
   window.dispatchEvent(new Event('cartUpdate'));
+}
+
+export async function createOrder() {
+  let cart = getCart();
+  let order;
+  await fetch('/api/orders', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      ...getBearer(),
+    },
+    body: JSON.stringify({
+      data: {
+        cart: cart,
+      },
+    }),
+  })
+    .then((data) => data.json())
+    .then((responseData) => {
+      order = responseData;
+    });
+  return order;
 }

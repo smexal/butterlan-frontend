@@ -30,6 +30,13 @@ export function parseJwt(token) {
   return JSON.parse(jsonPayload);
 }
 
+export function getBearer() {
+  if (isLoggedIn()) {
+    return { Authorization: 'Bearer ' + localStorage.getItem('butterlan-jwt') };
+  }
+  return;
+}
+
 export function logout() {
   localStorage.removeItem('butterlan-jwt');
   localStorage.removeItem('butterlan-user');
