@@ -3,8 +3,13 @@
 
 span.indicator {
   background-color: colors.$color-primary-default;
-  border-radius: sizes.$size-border-radius;
+  border-radius: sizes.$size-04x;
   color: colors.$gray-900;
-  padding: sizes.$size-00x;
+  width: sizes.$size-02x;
+  height: sizes.$size-02x;
   margin-left: sizes.$size-01x;
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  font-size: 10px;
 }
