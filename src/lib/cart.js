@@ -19,6 +19,20 @@ export function useCart() {
   return cart;
 }
 
+export function useCartTotalItems() {
+  const [total, setTotal] = useState(0);
+
+  useEffect(() => {
+    setTotal(getCartTotalItems());
+
+    window.addEventListener('cartUpdate', () => {
+      setTotal(getCartTotalItems());
+    });
+  }, []);
+
+  return total;
+}
+
 export function getCartTotal() {
   let cart = getCart();
   let total = 0;
@@ -26,6 +40,15 @@ export function getCartTotal() {
     total += value.amount * value.attributes.price;
   });
   return total;
+}
+
+export function getCartTotalItems() {
+  const cart = getCart();
+  let amount = 0;
+  cart.forEach((value) => {
+    amount += value.amount;
+  });
+  return amount;
 }
 
 export function addToCart(article) {

@@ -33,7 +33,7 @@ export function parseJwt(token) {
 export function logout() {
   localStorage.removeItem('butterlan-jwt');
   localStorage.removeItem('butterlan-user');
-  window.dispatchEvent(new Event('loginout'));
+  window.dispatchEvent(new Event('changeLoginState'));
 }
 
 export async function login(identifier, password) {
@@ -56,7 +56,7 @@ export async function login(identifier, password) {
           'butterlan-user',
           JSON.stringify(responseData.user),
         );
-        window.dispatchEvent(new Event('loginout'));
+        window.dispatchEvent(new Event('changeLoginState'));
         success = true;
       } else {
         logout();

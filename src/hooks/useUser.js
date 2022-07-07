@@ -5,7 +5,7 @@ export function useUser() {
   const [user, setUser] = useState(getUser());
 
   useEffect(() => {
-    window.addEventListener('loginout', () => {
+    window.addEventListener('changeLoginState', () => {
       setUser(getUser());
     });
   }, []);

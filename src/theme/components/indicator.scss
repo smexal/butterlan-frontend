@@ -1,0 +1,10 @@
+@use '../sizes';
+@use '../colors';
+
+span.indicator {
+  background-color: colors.$color-primary-default;
+  border-radius: sizes.$size-border-radius;
+  color: colors.$gray-900;
+  padding: sizes.$size-00x;
+  margin-left: sizes.$size-01x;
+}

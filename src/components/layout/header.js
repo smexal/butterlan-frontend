@@ -8,12 +8,15 @@ import { Link } from 'react-router-dom';
 import { isLoggedIn } from 'lib/authentication';
 import { useTranslation } from 'react-i18next';
 import { useUser } from 'hooks/useUser';
+import { Indicator } from 'components/misc/indicator';
+import { useCartTotalItems } from 'lib/cart';
 
 export function Header() {
   const { t } = useTranslation();
   const { events } = useEvents({ type: 'future' });
   const { navigation } = useMainNavigation();
   const { user } = useUser();
+  const cartTotal = useCartTotalItems();
 
   return (
     <header className="wrapper">
@@ -55,6 +58,7 @@ export function Header() {
         <div className="vertical-line" />
         <Link to="/cart">
           <FeatherIcon icon="shopping-cart" size={18} />
+          {cartTotal > 0 ? <Indicator value={cartTotal} /> : <></>}
         </Link>
         <div className="vertical-line" />
         <Link to="/notification">
