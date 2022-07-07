@@ -1,5 +1,5 @@
 export function getUser() {
-  const user = localStorage.getItem('user');
+  const user = localStorage.getItem('butterlan-user');
   if (user) {
     return JSON.parse(user);
   }
@@ -7,16 +7,32 @@ export function getUser() {
 }
 
 export function isLoggedIn() {
-  const jwt = localStorage.getItem('jwt');
+  const jwt = localStorage.getItem('butterlan-jwt');
   if (jwt) {
     return true;
   }
   return;
 }
 
+export function parseJwt(token) {
+  var base64Url = token.split('.')[1];
+  var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+  var jsonPayload = decodeURIComponent(
+    window
+      .atob(base64)
+      .split('')
+      .map(function (c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      })
+      .join(''),
+  );
+
+  return JSON.parse(jsonPayload);
+}
+
 export function logout() {
-  localStorage.removeItem('jwt');
-  localStorage.removeItem('user');
+  localStorage.removeItem('butterlan-jwt');
+  localStorage.removeItem('butterlan-user');
   window.dispatchEvent(new Event('loginout'));
 }
 
@@ -35,8 +51,11 @@ export async function login(identifier, password) {
     .then((data) => data.json())
     .then((responseData) => {
       if ('jwt' in responseData) {
-        localStorage.setItem('jwt', responseData.jwt);
-        localStorage.setItem('user', JSON.stringify(responseData.user));
+        localStorage.setItem('butterlan-jwt', responseData.jwt);
+        localStorage.setItem(
+          'butterlan-user',
+          JSON.stringify(responseData.user),
+        );
         window.dispatchEvent(new Event('loginout'));
         success = true;
       } else {

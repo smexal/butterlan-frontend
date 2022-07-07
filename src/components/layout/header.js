@@ -45,7 +45,7 @@ export function Header() {
           );
         })}
         <div className="vertical-line" />
-        {isLoggedIn() && user ? (
+        {isLoggedIn() ? (
           <Link to="/profile">
             <span>{user.username}</span> <FeatherIcon icon="user" size={18} />
           </Link>
