@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-export function useSingleEvent({ slug = false, id = false }) {
+export function useEvent({ slug = false, id = false }) {
   const [event, setEvent] = useState(false);
 
   useEffect(() => {

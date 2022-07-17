@@ -1,14 +1,14 @@
 import React from 'react';
 
 import { Article } from 'components/cards/article';
-import { useSingleEvent } from 'hooks/useSingleEvent';
+import { useEvent } from 'hooks/useEvent';
 import { useParams } from 'react-router-dom';
 
 import '../theme/views/event.scss';
 
 const Event = () => {
   let { slug } = useParams();
-  const { event } = useSingleEvent({ slug: slug });
+  const { event } = useEvent({ slug: slug });
 
   return event ? (
     <div className="event">

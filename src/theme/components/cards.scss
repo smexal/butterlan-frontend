@@ -63,4 +63,19 @@
       }
     }
   }
+
+  &.article.no-action {
+    .descriptor .amount {
+      display: inline-block;
+      width: sizes.$size-03x;
+    }
+
+    .comp-price {
+      display: inline-block;
+      min-width: auto;
+      .value {
+        font-size: 1rem;
+      }
+    }
+  }
 }

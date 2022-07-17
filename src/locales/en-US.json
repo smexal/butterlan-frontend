@@ -38,6 +38,10 @@
     "checkout": "to checkout"
   },
   "checkout": {
-    "title": "Kasse"
+    "title": "Kasse",
+    "summary": "Order Summary",
+    "deliveryAddress": "Delivery address",
+    "invoiceAddress": "Invoice address",
+    "paymentMethod": "Payment method"
   }
 }

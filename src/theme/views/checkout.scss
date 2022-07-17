@@ -1,0 +1,13 @@
+@use '../sizes';
+@use '../colors';
+
+.view.checkout {
+  .summary .items {
+    margin-top: sizes.$size-03x;
+  }
+  .section {
+    border-top: 1px solid colors.$gray-400;
+    padding-top: sizes.$size-03x;
+    margin: sizes.$size-03x 0;
+  }
+}
