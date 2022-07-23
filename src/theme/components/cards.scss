@@ -63,6 +63,12 @@
       }
     }
   }
+}
+
+.card-flat {
+  padding: sizes.$size-01x 0;
+  display: flex;
+  justify-content: space-between;
 
   &.article.no-action {
     .descriptor .amount {

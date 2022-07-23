@@ -1,14 +1,14 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 import mainLogo from 'assets/butterlan-logo.svg';
-import { IconButton } from 'components/forms/icon-button';
+import { IconButton } from 'components/atoms/icon-button';
 import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
 import { Link } from 'react-router-dom';
 import { isLoggedIn } from 'lib/authentication';
 import { useTranslation } from 'react-i18next';
 import { useUser } from 'hooks/useUser';
-import { Indicator } from 'components/misc/indicator';
+import { Indicator } from 'components/atoms/indicator';
 import { useCartTotalItems } from 'lib/cart';
 
 export function Header() {

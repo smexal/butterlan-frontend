@@ -1,4 +1,5 @@
 import { CardArticleNoAction } from 'components/cards/article-noaction';
+import { Price } from 'components/atoms/price';
 import { useOrder } from 'hooks/useOrder';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
@@ -18,6 +19,8 @@ const Checkout = () => {
     return;
   }
 
+  console.log(order);
+
   return (
     <div className="wrapper view checkout">
       <div className="header">
@@ -30,6 +33,12 @@ const Checkout = () => {
             return <CardArticleNoAction key={article.id} article={article} />;
           })}
         </div>
+        <div className="total">
+          <small className="strong uppercase discreet">
+            {t('checkout.total')}
+          </small>
+          <Price value={order.price} />
+        </div>
       </div>
       <div className="section delivery-address">
         <h3>{t('checkout.deliveryAddress')}</h3>
@@ -37,9 +46,11 @@ const Checkout = () => {
       </div>
       <div className="section invoice-address">
         <h3>{t('checkout.invoiceAddress')}</h3>
+        ...
       </div>
       <div className="section payment-method">
         <h3>{t('checkout.paymentMethod')}</h3>
+        ...
       </div>
     </div>
   );

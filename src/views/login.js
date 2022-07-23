@@ -1,6 +1,6 @@
 import React from 'react';
-import { Input } from 'components/forms/input';
-import { IconButton } from 'components/forms/icon-button';
+import { Input } from 'components/atoms/input';
+import { IconButton } from 'components/atoms/icon-button';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';

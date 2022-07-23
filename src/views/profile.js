@@ -1,6 +1,6 @@
 import React from 'react';
 import { logout } from 'lib/authentication';
-import { IconButton } from 'components/forms/icon-button';
+import { IconButton } from 'components/atoms/icon-button';
 import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'react-toastify';

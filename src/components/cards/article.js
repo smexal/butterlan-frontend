@@ -3,13 +3,13 @@ import FeatherIcon from 'feather-icons-react';
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { useTranslation, Trans } from 'react-i18next';
-import { Price } from 'components/misc/price';
-import { IconButton } from 'components/forms/icon-button';
+import { Price } from 'components/atoms/price';
+import { IconButton } from 'components/atoms/icon-button';
 import { addToCart, setCartArticleAmount } from 'lib/cart';
 import { toast } from 'react-toastify';
 
 import '../../theme/components/card-article.scss';
-import { InputAmount } from 'components/forms/input-amount';
+import { InputAmount } from 'components/atoms/input-amount';
 
 export function Article({ data = {}, type = 'buy' }) {
   const [icon, setIcon] = useState(false);

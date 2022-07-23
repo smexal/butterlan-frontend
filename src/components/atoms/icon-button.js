@@ -3,7 +3,7 @@ import FeatherIcon from 'feather-icons-react';
 import { useNavigate } from 'react-router-dom';
 
 import '../../theme/components/icon-button.scss';
-import { Loader } from 'components/misc/loader';
+import { Loader } from 'components/atoms/loader';
 
 export function IconButton({
   icon = 'arrow-right',

@@ -42,6 +42,7 @@
     "summary": "Bestellung",
     "deliveryAddress": "Lieferadresse",
     "invoiceAddress": "Rechnungsadresse",
-    "paymentMethod": "Zahlungsmethode"
+    "paymentMethod": "Zahlungsmethode",
+    "total": "Total"
   }
 }

@@ -2,11 +2,33 @@
 @use '../colors';
 
 .view.checkout {
-  .summary .items {
-    margin-top: sizes.$size-03x;
+  max-width: 920px;
+
+  .summary {
+    .items {
+      margin-top: sizes.$size-03x;
+
+      .article {
+        border-top: 1px solid colors.$gray-200;
+        margin-top: sizes.$size-01x;
+      }
+    }
+    .total {
+      border-top: 4px double colors.$gray-400;
+      margin-top: sizes.$size-01x;
+      padding-top: sizes.$size-02x;
+      align-items: center;
+      justify-content: flex-end;
+      display: flex;
+
+      .label {
+        text-align: right;
+      }
+    }
   }
+
   .section {
-    border-top: 1px solid colors.$gray-400;
+    border-top: 1px solid colors.$gray-200;
     padding-top: sizes.$size-03x;
     margin: sizes.$size-03x 0;
   }
