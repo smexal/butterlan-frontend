@@ -6,6 +6,8 @@ import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 
 import '../theme/views/checkout.scss';
+import { Address } from 'components/forms/address';
+import { Checkbox } from 'components/atoms/checkbox';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -18,8 +20,6 @@ const Checkout = () => {
   if (order.status !== 'draft') {
     return;
   }
-
-  console.log(order);
 
   return (
     <div className="wrapper view checkout">
@@ -42,11 +42,15 @@ const Checkout = () => {
       </div>
       <div className="section delivery-address">
         <h3>{t('checkout.deliveryAddress')}</h3>
-        ...
+        <Address />
+        <Checkbox label={t('checkout.save_address')} id="save_address" />
       </div>
       <div className="section invoice-address">
         <h3>{t('checkout.invoiceAddress')}</h3>
-        ...
+        <Checkbox
+          label={t('checkout.custom_invoice_address')}
+          id="custom_invoice_address"
+        />
       </div>
       <div className="section payment-method">
         <h3>{t('checkout.paymentMethod')}</h3>

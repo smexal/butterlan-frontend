@@ -8,6 +8,7 @@ export function Input({
   label = false,
   data = '',
   type = 'text',
+  autocomplete = false,
   onChange = () => {
     console.warn('no input handler');
   },
@@ -26,6 +27,7 @@ export function Input({
         name={id}
         id={id}
         value={data}
+        autoComplete={autocomplete ? autocomplete : undefined}
         className={data.length > 0 ? 'has-data' : ''}
       />
       {label ? <label htmlFor={id}>{label}</label> : <></>}

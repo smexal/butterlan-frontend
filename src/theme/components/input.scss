@@ -18,6 +18,20 @@ input[type='number'] {
   left: sizes.$size-02x;
 }
 
+.two-one-input {
+  display: flex;
+  justify-content: space-between;
+
+  .input-container {
+    &:first-child {
+      width: 30%;
+    }
+    &:last-child {
+      width: 68%;
+    }
+  }
+}
+
 .input-container {
   position: relative;
   margin-bottom: sizes.$size-02x;
@@ -102,5 +116,20 @@ input[type='number'] {
         stroke: colors.$gray-600;
       }
     }
+  }
+}
+
+.input-container-checkbox {
+  position: relative;
+  margin-bottom: sizes.$size-02x;
+  display: flex;
+  align-items: center;
+
+  input[type="checkbox"] {
+    accent-color: colors.$color-primary-default;
+    width: sizes.$size-02x;
+    height: sizes.$size-02x;
+    margin-right: sizes.$size-01x;
+    margin-left: 0;
   }
 }

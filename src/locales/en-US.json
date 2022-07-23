@@ -1,7 +1,7 @@
 {
   "base": {
     "email": "Email Address",
-    "email_or_username": "E-Mail Address or Username",
+    "email_or_username": "Email address or username",
     "password": "Password",
     "login": "Sign in"
   },
@@ -20,15 +20,19 @@
   },
   "profile": {
     "logout": "Logout",
-    "logout_success": "Logout successful"
+    "logout_success": "Logout successful",
+    "street_no": "Street & no.",
+    "zip": "ZIP",
+    "city": "City",
+    "country": "Country"
   },
   "event": {
     "participants": "Participants"
   },
   "article": {
-    "available": "{{stock}}x Available",
+    "available": "{{stock}}x available",
     "add_to_cart": "Add to cart",
-    "add_success": "New Article in Cart"
+    "add_success": "New article in cart"
   },
   "cart": {
     "title": "Cart",
@@ -40,9 +44,11 @@
   },
   "checkout": {
     "title": "Kasse",
-    "summary": "Order Summary",
+    "summary": "Order summary",
     "deliveryAddress": "Delivery address",
     "invoiceAddress": "Invoice address",
-    "paymentMethod": "Payment method"
+    "paymentMethod": "Payment method",
+    "save_address": "Save address in profile",
+    "custom_invoice_address": "Different invoice address?"
   }
 }

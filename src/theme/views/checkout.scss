@@ -31,5 +31,9 @@
     border-top: 1px solid colors.$gray-200;
     padding-top: sizes.$size-03x;
     margin: sizes.$size-03x 0;
+
+    h3 {
+      margin-bottom: sizes.$size-02x;
+    }
   }
 }

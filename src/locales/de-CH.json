@@ -20,7 +20,11 @@
   },
   "profile": {
     "logout": "Abmelden",
-    "logout_success": "Erfolgreich abgemeldet"
+    "logout_success": "Erfolgreich abgemeldet",
+    "street_no": "Strasse & Hausnummer",
+    "zip": "PLZ",
+    "city": "Ort",
+    "country": "Land"
   },
   "event": {
     "participants": "Teilnehmer"
@@ -43,6 +47,8 @@
     "deliveryAddress": "Lieferadresse",
     "invoiceAddress": "Rechnungsadresse",
     "paymentMethod": "Zahlungsmethode",
-    "total": "Total"
+    "total": "Total",
+    "save_address": "Adresse im Profil speichern",
+    "custom_invoice_address": "Abweichende Rechnungsadresse?"
   }
 }
