@@ -3,15 +3,19 @@ import { Price } from 'components/atoms/price';
 import { useOrder } from 'hooks/useOrder';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 
 import '../theme/views/checkout.scss';
 import { Address } from 'components/forms/address';
 import { Checkbox } from 'components/atoms/checkbox';
+import { Trans } from 'react-i18next';
+import { useState } from 'react';
+import { PaymentSelection } from 'components/forms/payment-selection';
 
 const Checkout = () => {
   const { t } = useTranslation();
   const [searchParams] = useSearchParams();
+  const [hasInvoiceAddress, setHasInvoiceAddress] = useState(false);
   const { order } = useOrder(searchParams.get('order'));
 
   if (!order) {
@@ -50,11 +54,30 @@ const Checkout = () => {
         <Checkbox
           label={t('checkout.custom_invoice_address')}
           id="custom_invoice_address"
+          onChange={() => setHasInvoiceAddress(!hasInvoiceAddress)}
         />
+        {hasInvoiceAddress ? <Address /> : <></>}
       </div>
       <div className="section payment-method">
         <h3>{t('checkout.paymentMethod')}</h3>
-        ...
+        <PaymentSelection />
+      </div>
+      <div className="section payment-method">
+        <h3>{t('checkout.terms')}</h3>
+        <Checkbox
+          label={
+            <Trans i18nKey="checkout.terms_label">
+              I accept the
+              <Link
+                to={t('checkout.terms_link')}
+                target="_blank"
+                rel="noopener noreferrer">
+                general terms and conditions
+              </Link>
+            </Trans>
+          }
+          id="terms"
+        />
       </div>
     </div>
   );

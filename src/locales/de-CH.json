@@ -44,11 +44,14 @@
   "checkout": {
     "title": "Kasse",
     "summary": "Bestellung",
-    "deliveryAddress": "Lieferadresse",
+    "deliveryAddress": "Adresse",
     "invoiceAddress": "Rechnungsadresse",
     "paymentMethod": "Zahlungsmethode",
     "total": "Total",
     "save_address": "Adresse im Profil speichern",
-    "custom_invoice_address": "Abweichende Rechnungsadresse?"
+    "custom_invoice_address": "Abweichende Rechnungsadresse?",
+    "terms": "Allgemeine Geschäftsbedingungen",
+    "terms_label": "Ich akzeptiere die <1>allgemeinen Geschäftsbedingungen</1>",
+    "terms_link": "/c/agb"
   }
 }

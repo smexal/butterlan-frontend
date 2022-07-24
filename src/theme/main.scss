@@ -31,6 +31,14 @@ a {
   }
 }
 
+.view a {
+  color: colors.$color-primary-default;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
 .wrapper {
   max-width: 1664px;
   margin: 0 auto;

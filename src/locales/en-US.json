@@ -45,10 +45,13 @@
   "checkout": {
     "title": "Kasse",
     "summary": "Order summary",
-    "deliveryAddress": "Delivery address",
+    "deliveryAddress": "Address",
     "invoiceAddress": "Invoice address",
     "paymentMethod": "Payment method",
     "save_address": "Save address in profile",
-    "custom_invoice_address": "Different invoice address?"
+    "custom_invoice_address": "Different invoice address?",
+    "terms": "General terms and conditions",
+    "terms_label": "I accept the <1>general terms and conditions</1>",
+    "terms_link": "/c/terms"
   }
 }
