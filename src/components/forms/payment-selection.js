@@ -11,6 +11,10 @@ export function PaymentSelection() {
       id: 'payment-creditcard',
       label: t('paymentMethods.creditcard'),
     },
+    {
+      id: 'payment-paypal',
+      label: t('paymentMethods.paypal'),
+    },
   ];
 
   return (
