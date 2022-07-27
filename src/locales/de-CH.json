@@ -52,11 +52,12 @@
     "custom_invoice_address": "Abweichende Rechnungsadresse?",
     "terms": "Allgemeine Geschäftsbedingungen",
     "terms_label": "Ich akzeptiere die <1>allgemeinen Geschäftsbedingungen</1>",
-    "terms_link": "/c/agb"
+    "terms_link": "/c/agb",
+    "proceed": "Weiterfahren"
   },
   "paymentMethods": {
-    "transaction": "Advance payment by bank transfer",
-    "creditcard": "Payment by credit card",
-    "paypal": "Pay with PayPal"
+    "transaction": "Im Voraus per Banküberweisung",
+    "creditcard": "Mit Kreditkarte",
+    "paypal": "Über PayPal"
   }
 }

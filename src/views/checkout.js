@@ -11,6 +11,7 @@ import { Checkbox } from 'components/atoms/checkbox';
 import { Trans } from 'react-i18next';
 import { useState } from 'react';
 import { PaymentSelection } from 'components/forms/payment-selection';
+import { IconButton } from 'components/atoms/icon-button';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -77,6 +78,13 @@ const Checkout = () => {
             </Trans>
           }
           id="terms"
+        />
+      </div>
+      <div className="proceed section">
+        <IconButton
+          icon="arrow-right"
+          label={t('checkout.proceed')}
+          type="prominent"
         />
       </div>
     </div>

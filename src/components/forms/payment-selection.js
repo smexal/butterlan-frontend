@@ -1,5 +1,6 @@
 import React from 'react';
 import { t } from 'i18next';
+import { Radio } from 'components/atoms/radio';
 
 export function PaymentSelection() {
   const methods = [
@@ -18,13 +19,15 @@ export function PaymentSelection() {
   ];
 
   return (
-    <div className="payment-selection">
+    <div className="payment-selection radio-group">
       {methods.map((method) => {
         return (
-          <div className="payment-choice" key={method.id}>
-            <input type="radio" name="payment-selection" id={method.id} />
-            <label htmlFor={method.id}>{method.label}</label>
-          </div>
+          <Radio
+            key={method.id}
+            id={method.id}
+            label={method.label}
+            group="payment-method"
+          />
         );
       })}
     </div>

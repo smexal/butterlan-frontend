@@ -3,6 +3,7 @@
 
 .view.checkout {
   max-width: 920px;
+  padding-bottom: sizes.$size-08x;
 
   .summary {
     .items {
@@ -35,5 +36,10 @@
     h3 {
       margin-bottom: sizes.$size-02x;
     }
+  }
+
+  .section.proceed {
+    display: flex;
+    justify-content: flex-end;
   }
 }

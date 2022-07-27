@@ -52,6 +52,12 @@
     "custom_invoice_address": "Different invoice address?",
     "terms": "General terms and conditions",
     "terms_label": "I accept the <1>general terms and conditions</1>",
-    "terms_link": "/c/terms"
+    "terms_link": "/c/terms",
+    "proceed": "Proceed"
+  },
+  "paymentMethods": {
+    "transaction": "Advance payment by bank transfer",
+    "creditcard": "Payment by credit card",
+    "paypal": "Pay with PayPal"
   }
 }

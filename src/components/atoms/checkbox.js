@@ -1,5 +1,4 @@
 import React from 'react';
-import '../../theme/components/indicator.scss';
 
 export function Checkbox({
   id = false,

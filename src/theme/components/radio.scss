@@ -1,0 +1,16 @@
+@use '../sizes';
+@use '../colors';
+
+.radio-element {
+  padding: sizes.$size-01x;
+
+  label {
+    padding-left: sizes.$size-02x;
+  }
+
+  input[type="radio"] {
+    margin-left: 0;
+    width: sizes.$size-02x;
+    accent-color: colors.$color-primary-default;
+  }
+}
