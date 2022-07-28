@@ -12,12 +12,16 @@ import { Trans } from 'react-i18next';
 import { useState } from 'react';
 import { PaymentSelection } from 'components/forms/payment-selection';
 import { IconButton } from 'components/atoms/icon-button';
+import { useUser } from 'hooks/useUser';
 
 const Checkout = () => {
   const { t } = useTranslation();
+  const user = useUser();
   const [searchParams] = useSearchParams();
   const [hasInvoiceAddress, setHasInvoiceAddress] = useState(false);
   const { order } = useOrder(searchParams.get('order'));
+  const [formLoading, setFormLoading] = useState(false);
+  const [saveAddress, setSaveAddress] = useState(false);
 
   if (!order) {
     return;
@@ -25,6 +29,13 @@ const Checkout = () => {
   if (order.status !== 'draft') {
     return;
   }
+
+  const __processForm = () => {
+    setFormLoading(true);
+    if (saveAddress) {
+      console.log('save address to profile...');
+    }
+  };
 
   return (
     <div className="wrapper view checkout">
@@ -47,8 +58,17 @@ const Checkout = () => {
       </div>
       <div className="section delivery-address">
         <h3>{t('checkout.deliveryAddress')}</h3>
-        <Address />
-        <Checkbox label={t('checkout.save_address')} id="save_address" />
+        <Address
+          street_no={user.street_no}
+          country={user.country}
+          zip={user.zip}
+          city={user.city}
+        />
+        <Checkbox
+          label={t('checkout.save_address')}
+          id="save_address"
+          onChange={() => setSaveAddress(!saveAddress)}
+        />
       </div>
       <div className="section invoice-address">
         <h3>{t('checkout.invoiceAddress')}</h3>
@@ -85,6 +105,8 @@ const Checkout = () => {
           icon="arrow-right"
           label={t('checkout.proceed')}
           type="prominent"
+          onPress={__processForm}
+          isLoading={formLoading}
         />
       </div>
     </div>
