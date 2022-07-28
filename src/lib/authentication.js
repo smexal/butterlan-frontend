@@ -1,9 +1,23 @@
-export function getUser() {
-  const user = localStorage.getItem('butterlan-user');
-  if (user) {
-    return JSON.parse(user);
+export async function getUser() {
+  var user = {};
+  var localUser = await localStorage.getItem('butterlan-user');
+  if (localUser) {
+    localUser = JSON.parse(localUser);
+  } else {
+    return {};
   }
-  return;
+  let query = '/api/users/' + localUser.id;
+
+  await fetch(query, {
+    headers: {
+      ...getBearer(),
+    },
+  })
+    .then((data) => data.json())
+    .then((responseData) => {
+      user = responseData;
+    });
+  return user;
 }
 
 export function isLoggedIn() {

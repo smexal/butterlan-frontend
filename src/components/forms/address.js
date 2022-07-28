@@ -2,14 +2,27 @@ import { Input } from 'components/atoms/input';
 import React from 'react';
 import { t } from 'i18next';
 import { useState } from 'react';
+import { useEffect } from 'react';
 
-export function Address() {
+export function Address({
+  street_no = '',
+  country = '',
+  zip = '',
+  city = '',
+  onUpdate = false,
+}) {
   const [formData, setFormData] = useState({
-    street_no: '',
-    zip: '',
-    city: '',
-    country: '',
+    street_no: street_no,
+    zip: zip,
+    city: city,
+    country: country,
   });
+
+  useEffect(() => {
+    if (onUpdate) {
+      onUpdate(formData);
+    }
+  }, [formData]);
 
   const updateForm = (event) => {
     let data = { ...formData };

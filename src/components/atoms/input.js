@@ -26,9 +26,9 @@ export function Input({
         onChange={onChange}
         name={id}
         id={id}
-        value={data}
+        value={data ? data : ''}
         autoComplete={autocomplete ? autocomplete : undefined}
-        className={data.length > 0 ? 'has-data' : ''}
+        className={data && data.length > 0 ? 'has-data' : ''}
       />
       {label ? <label htmlFor={id}>{label}</label> : <></>}
     </div>

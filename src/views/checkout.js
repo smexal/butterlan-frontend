@@ -13,6 +13,7 @@ import { useState } from 'react';
 import { PaymentSelection } from 'components/forms/payment-selection';
 import { IconButton } from 'components/atoms/icon-button';
 import { useUser } from 'hooks/useUser';
+import { Loader } from 'components/atoms/loader';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -22,6 +23,9 @@ const Checkout = () => {
   const { order } = useOrder(searchParams.get('order'));
   const [formLoading, setFormLoading] = useState(false);
   const [saveAddress, setSaveAddress] = useState(false);
+  const [deliveryAddress, setDeliveryAddress] = useState(false);
+
+  console.log(user);
 
   if (!order) {
     return;
@@ -35,6 +39,8 @@ const Checkout = () => {
     if (saveAddress) {
       console.log('save address to profile...');
     }
+
+    console.log(deliveryAddress);
   };
 
   return (
@@ -58,12 +64,19 @@ const Checkout = () => {
       </div>
       <div className="section delivery-address">
         <h3>{t('checkout.deliveryAddress')}</h3>
-        <Address
-          street_no={user.street_no}
-          country={user.country}
-          zip={user.zip}
-          city={user.city}
-        />
+        {'country' in user ? (
+          <Address
+            street_no={user.street_no}
+            country={user.country}
+            zip={user.zip}
+            city={user.city}
+            onUpdate={(data) => {
+              setDeliveryAddress(data);
+            }}
+          />
+        ) : (
+          <Loader />
+        )}
         <Checkbox
           label={t('checkout.save_address')}
           id="save_address"

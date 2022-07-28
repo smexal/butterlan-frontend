@@ -15,7 +15,7 @@ export function Header() {
   const { t } = useTranslation();
   const { events } = useEvents({ type: 'future' });
   const { navigation } = useMainNavigation();
-  const { user } = useUser();
+  const user = useUser();
   const cartTotal = useCartTotalItems();
 
   return (
