@@ -1,8 +1,16 @@
 import React from 'react';
 import { t } from 'i18next';
 import { Radio } from 'components/atoms/radio';
+import { useState } from 'react';
+import { useEffect } from 'react';
 
-export function PaymentSelection() {
+export function PaymentSelection({ onUpdate = () => {} }) {
+  const [selectedValue, setSelectedValue] = useState(false);
+
+  useEffect(() => {
+    onUpdate(selectedValue);
+  }, [selectedValue]);
+
   const methods = [
     {
       id: 'payment-transaction',
@@ -27,6 +35,9 @@ export function PaymentSelection() {
             id={method.id}
             label={method.label}
             group="payment-method"
+            onChange={() => {
+              setSelectedValue(method.id);
+            }}
           />
         );
       })}

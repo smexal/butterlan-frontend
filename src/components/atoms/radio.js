@@ -1,7 +1,12 @@
 import React from 'react';
 import '../../theme/components/radio.scss';
 
-export function Radio({ id = false, label = '', group = false }) {
+export function Radio({
+  id = false,
+  label = '',
+  group = false,
+  onChange = () => {},
+}) {
   if (!group) {
     console.warn('Unknown Radio Group');
     return;
@@ -14,7 +19,12 @@ export function Radio({ id = false, label = '', group = false }) {
 
   return (
     <div className={`radio-element ${group}`}>
-      <input type="radio" name="payment-selection" id={id} />
+      <input
+        type="radio"
+        name="payment-selection"
+        id={id}
+        onChange={onChange}
+      />
       <label htmlFor={id}>{label}</label>
     </div>
   );

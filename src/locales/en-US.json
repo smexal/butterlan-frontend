@@ -53,7 +53,12 @@
     "terms": "General terms and conditions",
     "terms_label": "I accept the <1>general terms and conditions</1>",
     "terms_link": "/c/terms",
-    "proceed": "Proceed"
+    "proceed": "Proceed",
+    "errors": {
+      "invalidDeliveryAddress": "The specified delivery address seems invalid.",
+      "invalidPaymentMethod": "Please choose one of the given payment methods.",
+      "termsNotChecked": "Please accept the terms and conditions."
+    }
   },
   "paymentMethods": {
     "transaction": "Advance payment by bank transfer",

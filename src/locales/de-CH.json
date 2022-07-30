@@ -53,7 +53,12 @@
     "terms": "Allgemeine Geschäftsbedingungen",
     "terms_label": "Ich akzeptiere die <1>allgemeinen Geschäftsbedingungen</1>",
     "terms_link": "/c/agb",
-    "proceed": "Weiterfahren"
+    "proceed": "Weiterfahren",
+    "errors": {
+      "invalidDeliveryAddress": "Die angegebene Lieferadresse scheint ungültig.",
+      "invalidPaymentMethod": "Bitte wähle eine der verfügbaren Zahlungsmethoden.",
+      "termsNotChecked": "Bitte akzeptiere die allgemeinen Geschäftsbedingungen."
+    }
   },
   "paymentMethods": {
     "transaction": "Im Voraus per Banküberweisung",

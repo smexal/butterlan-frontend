@@ -14,6 +14,8 @@ import { PaymentSelection } from 'components/forms/payment-selection';
 import { IconButton } from 'components/atoms/icon-button';
 import { useUser } from 'hooks/useUser';
 import { Loader } from 'components/atoms/loader';
+import { validateAddress } from 'lib/validators';
+import { Message } from 'components/cards/message';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -24,8 +26,10 @@ const Checkout = () => {
   const [formLoading, setFormLoading] = useState(false);
   const [saveAddress, setSaveAddress] = useState(false);
   const [deliveryAddress, setDeliveryAddress] = useState(false);
-
-  console.log(user);
+  const [invoiceAddress, setInvoiceAddress] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState(false);
+  const [termsChecked, setTermsChecked] = useState(false);
+  const [errorMessage, setErrorMessage] = useState(false);
 
   if (!order) {
     return;
@@ -40,7 +44,28 @@ const Checkout = () => {
       console.log('save address to profile...');
     }
 
-    console.log(deliveryAddress);
+    if (!validateAddress(deliveryAddress)) {
+      setErrorMessage(t('checkout.errors.invalidDeliveryAddress'));
+      setFormLoading(false);
+      return;
+    }
+
+    if (!paymentMethod) {
+      setErrorMessage(t('checkout.errors.invalidPaymentMethod'));
+      setFormLoading(false);
+      return;
+    }
+
+    if (!termsChecked) {
+      setErrorMessage(t('checkout.errors.termsNotChecked'));
+      setFormLoading(false);
+      return;
+    }
+    console.log(invoiceAddress);
+    console.log(paymentMethod);
+    console.log(termsChecked);
+
+    setErrorMessage(false);
   };
 
   return (
@@ -90,11 +115,19 @@ const Checkout = () => {
           id="custom_invoice_address"
           onChange={() => setHasInvoiceAddress(!hasInvoiceAddress)}
         />
-        {hasInvoiceAddress ? <Address /> : <></>}
+        {hasInvoiceAddress ? (
+          <Address
+            onUpdate={(data) => {
+              setInvoiceAddress(data);
+            }}
+          />
+        ) : (
+          <></>
+        )}
       </div>
       <div className="section payment-method">
         <h3>{t('checkout.paymentMethod')}</h3>
-        <PaymentSelection />
+        <PaymentSelection onUpdate={setPaymentMethod} />
       </div>
       <div className="section payment-method">
         <h3>{t('checkout.terms')}</h3>
@@ -111,9 +144,15 @@ const Checkout = () => {
             </Trans>
           }
           id="terms"
+          onChange={() => setTermsChecked(!termsChecked)}
         />
       </div>
       <div className="proceed section">
+        {errorMessage ? (
+          <Message message={errorMessage} type="warning" />
+        ) : (
+          <i></i>
+        )}
         <IconButton
           icon="arrow-right"
           label={t('checkout.proceed')}

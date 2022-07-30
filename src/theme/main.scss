@@ -16,6 +16,25 @@
   background: colors.$color-primary-default;
 }
 
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: colors.$gray-000;
+}
+
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: colors.$gray-400;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: colors.$color-primary-default;
+}
+
 body, html {
   color: colors.$gray-900;
   background-color: colors.$gray-000;
