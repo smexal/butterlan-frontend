@@ -55,7 +55,7 @@
     "terms_link": "/c/agb",
     "proceed": "Weiterfahren",
     "errors": {
-      "invalidDeliveryAddress": "Die angegebene Lieferadresse scheint ungültig.",
+      "invalidDeliveryAddress": "Die angegebene Adresse scheint ungültig.",
       "invalidPaymentMethod": "Bitte wähle eine der verfügbaren Zahlungsmethoden.",
       "termsNotChecked": "Bitte akzeptiere die allgemeinen Geschäftsbedingungen."
     }

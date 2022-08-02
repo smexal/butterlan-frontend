@@ -16,6 +16,7 @@ import { useUser } from 'hooks/useUser';
 import { Loader } from 'components/atoms/loader';
 import { validateAddress } from 'lib/validators';
 import { Message } from 'components/cards/message';
+import { userUpdate } from 'lib/user';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -38,11 +39,8 @@ const Checkout = () => {
     return;
   }
 
-  const __processForm = () => {
+  const __processForm = async () => {
     setFormLoading(true);
-    if (saveAddress) {
-      console.log('save address to profile...');
-    }
 
     if (!validateAddress(deliveryAddress)) {
       setErrorMessage(t('checkout.errors.invalidDeliveryAddress'));
@@ -61,11 +59,16 @@ const Checkout = () => {
       setFormLoading(false);
       return;
     }
+    console.log(deliveryAddress);
     console.log(invoiceAddress);
     console.log(paymentMethod);
     console.log(termsChecked);
 
     setErrorMessage(false);
+
+    if (saveAddress) {
+      userUpdate(deliveryAddress);
+    }
   };
 
   return (
