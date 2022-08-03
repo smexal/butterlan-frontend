@@ -30,9 +30,10 @@ export function useOrder(nonce) {
           if (!data) {
             return;
           }
-
           if (0 in data) {
-            setOrder(data[0].attributes);
+            var order = data[0].attributes;
+            order.id = data[0].id;
+            setOrder(order);
           }
         });
     }

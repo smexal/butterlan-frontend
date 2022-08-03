@@ -62,7 +62,7 @@
   },
   "paymentMethods": {
     "transaction": "Im Voraus per Banküberweisung",
-    "creditcard": "Mit Kreditkarte",
-    "paypal": "Über PayPal"
+    "creditcard": "Kreditkarte (VISA / Mastercard)",
+    "paypal": "PayPal"
   }
 }

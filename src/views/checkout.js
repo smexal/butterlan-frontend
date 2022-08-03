@@ -17,6 +17,7 @@ import { Loader } from 'components/atoms/loader';
 import { validateAddress } from 'lib/validators';
 import { Message } from 'components/cards/message';
 import { userUpdate } from 'lib/user';
+import { orderUpdate } from 'lib/order';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -69,6 +70,12 @@ const Checkout = () => {
     if (saveAddress) {
       userUpdate(deliveryAddress);
     }
+    console.log(order);
+    orderUpdate(order.id, {
+      payment_type: paymentMethod,
+      address_delivery: deliveryAddress,
+      address_invoice: invoiceAddress,
+    });
   };
 
   return (

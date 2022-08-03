@@ -62,7 +62,7 @@
   },
   "paymentMethods": {
     "transaction": "Advance payment by bank transfer",
-    "creditcard": "Payment by credit card",
-    "paypal": "Pay with PayPal"
+    "creditcard": "Ccredit card (VISA / Mastercard)",
+    "paypal": "PayPal"
   }
 }

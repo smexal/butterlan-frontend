@@ -13,15 +13,15 @@ export function PaymentSelection({ onUpdate = () => {} }) {
 
   const methods = [
     {
-      id: 'payment-transaction',
+      id: 'transaction',
       label: t('paymentMethods.transaction'),
     },
     {
-      id: 'payment-creditcard',
+      id: 'stripe',
       label: t('paymentMethods.creditcard'),
     },
     {
-      id: 'payment-paypal',
+      id: 'paypal',
       label: t('paymentMethods.paypal'),
     },
   ];
