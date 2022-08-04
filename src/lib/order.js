@@ -1,6 +1,7 @@
 import { getBearer } from 'lib/authentication';
 
 export async function orderUpdate(id, data) {
+  var ret = {};
   await fetch('/api/orders/' + id, {
     method: 'PUT',
     headers: {
@@ -11,6 +12,7 @@ export async function orderUpdate(id, data) {
   })
     .then((data) => data.json())
     .then((responseData) => {
-      console.log(responseData);
+      ret = responseData;
     });
+  return ret;
 }

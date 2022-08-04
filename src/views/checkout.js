@@ -18,6 +18,7 @@ import { validateAddress } from 'lib/validators';
 import { Message } from 'components/cards/message';
 import { userUpdate } from 'lib/user';
 import { orderUpdate } from 'lib/order';
+import { paymentStripeRedirect } from 'lib/payment';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -70,12 +71,21 @@ const Checkout = () => {
     if (saveAddress) {
       userUpdate(deliveryAddress);
     }
-    console.log(order);
-    orderUpdate(order.id, {
+    const response = await orderUpdate(order.id, {
       payment_type: paymentMethod,
       address_delivery: deliveryAddress,
       address_invoice: invoiceAddress,
     });
+    if ('payment' in response) {
+      switch (response.payment) {
+        case 'stripe':
+          paymentStripeRedirect(response.id);
+          break;
+
+        default:
+          break;
+      }
+    }
   };
 
   return (
