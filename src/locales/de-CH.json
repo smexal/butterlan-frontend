@@ -3,7 +3,8 @@
     "email": "E-Mail Adresse",
     "email_or_username": "E-Mail Adresse oder Benutzername",
     "password": "Passwort",
-    "login": "Anmelden"
+    "login": "Anmelden",
+    "continue": "Weiter"
   },
   "header": {
     "login": "Anmelden"
@@ -58,6 +59,10 @@
       "invalidDeliveryAddress": "Die angegebene Adresse scheint ungültig.",
       "invalidPaymentMethod": "Bitte wähle eine der verfügbaren Zahlungsmethoden.",
       "termsNotChecked": "Bitte akzeptiere die allgemeinen Geschäftsbedingungen."
+    },
+    "confirm": {
+      "title": "Danke für deinen Kauf",
+      "description": "Danke für deine Bestellung. Du erhältst von uns eine E-Mail mit einer Bestellbestätigung. Falls du eine Ticket gekauft hast, kannst du deinen Sitzplatz auswählen."
     }
   },
   "paymentMethods": {

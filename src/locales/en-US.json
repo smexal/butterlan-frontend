@@ -3,7 +3,8 @@
     "email": "Email Address",
     "email_or_username": "Email address or username",
     "password": "Password",
-    "login": "Sign in"
+    "login": "Sign in",
+    "continue": "Continue"
   },
   "header": {
     "login": "Login"
@@ -58,6 +59,10 @@
       "invalidDeliveryAddress": "The specified delivery address seems invalid.",
       "invalidPaymentMethod": "Please choose one of the given payment methods.",
       "termsNotChecked": "Please accept the terms and conditions."
+    },
+    "confirm": {
+      "title": "Thank you for your purchase.",
+      "description": "Thank you for your order. You will receive an email from us with an order confirmation. If you have bought a ticket, you can choose your seat."
     }
   },
   "paymentMethods": {

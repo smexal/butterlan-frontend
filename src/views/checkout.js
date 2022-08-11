@@ -17,8 +17,10 @@ import { Loader } from 'components/atoms/loader';
 import { validateAddress } from 'lib/validators';
 import { Message } from 'components/cards/message';
 import { userUpdate } from 'lib/user';
-import { orderUpdate } from 'lib/order';
+import { orderConfirm, orderUpdate } from 'lib/order';
 import { paymentStripeRedirect } from 'lib/payment';
+import { clearCart } from 'lib/cart';
+import { LayoutConfirm } from 'components/layout/confirm';
 
 const Checkout = () => {
   const { t } = useTranslation();
@@ -38,6 +40,16 @@ const Checkout = () => {
     return;
   }
   if (order.status !== 'draft') {
+    let success = searchParams.get('success');
+    if (success) {
+      orderConfirm(searchParams.get('token'));
+      return (
+        <LayoutConfirm
+          title={t('checkout.confirm.title')}
+          description={t('checkout.confirm.description')}
+        />
+      );
+    }
     return;
   }
 
@@ -77,6 +89,7 @@ const Checkout = () => {
       address_invoice: invoiceAddress,
     });
     if ('payment' in response) {
+      clearCart();
       switch (response.payment) {
         case 'stripe':
           paymentStripeRedirect(response.id);
