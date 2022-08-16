@@ -27,6 +27,7 @@ const App = () => {
         <Route path="event/:slug" element={<Event />} />
         <Route path="login" element={<Login />} />
         <Route path="profile" element={<Profile />} />
+        <Route path="profile/orders" element={<Profile />} />
         <Route path="cart" element={<Cart />} />
         <Route path="checkout" element={<Checkout />} />
         <Route path="design-system" element={<DesignSystem />} />
