@@ -8,10 +8,12 @@ import { toast } from 'react-toastify';
 import '../theme/views/profile.scss';
 import { useState } from 'react';
 import { useEffect } from 'react';
+import Sidebar from 'components/layout/sidebar';
 
 const Profile = () => {
   const location = useLocation();
   const [content, setContent] = useState(<></>);
+  const [current, setCurrent] = useState('profile');
   const { t } = useTranslation();
   let navigate = useNavigate();
 
@@ -22,13 +24,14 @@ const Profile = () => {
   };
 
   useEffect(() => {
-    console.log(location.pathname);
     switch (location.pathname) {
       case '/profile':
+        setCurrent('profile');
         setContent(<p>profile</p>);
         break;
 
       case '/profile/orders':
+        setCurrent('orders');
         setContent(<p>orders</p>);
         break;
 
@@ -48,10 +51,22 @@ const Profile = () => {
         />
       </div>
       <div className="content">
-        <div className="sidebar">
-          <Link to={'/profile'}>General</Link>
-          <Link to={'/profile/orders'}>Your Orders</Link>
-        </div>
+        <Sidebar
+          content={
+            <>
+              <Link
+                to={'/profile'}
+                className={current == 'profile' ? 'active' : ''}>
+                {t('profile.overview')}
+              </Link>
+              <Link
+                to={'/profile/orders'}
+                className={current == 'orders' ? 'active' : ''}>
+                {t('profile.orders')}
+              </Link>
+            </>
+          }
+        />
         <div className="content">{content}</div>
       </div>
     </div>

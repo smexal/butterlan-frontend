@@ -25,7 +25,9 @@
     "street_no": "Strasse & Hausnummer",
     "zip": "PLZ",
     "city": "Ort",
-    "country": "Land"
+    "country": "Land",
+    "overview": "Übersicht",
+    "orders": "Bestellungen"
   },
   "event": {
     "participants": "Teilnehmer"

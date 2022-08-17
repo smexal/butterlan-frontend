@@ -3,7 +3,7 @@ import React from 'react';
 import './theme/reset.scss';
 import 'react-toastify/dist/ReactToastify.min.css';
 import './theme/main.scss';
-import './theme/header.scss';
+import './theme/layout/header.scss';
 
 import { Header } from 'components/layout/header';
 import { Routes, Route } from 'react-router-dom';

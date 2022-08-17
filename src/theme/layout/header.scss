@@ -1,6 +1,6 @@
-@use 'sizes';
-@use 'colors';
-@use 'main';
+@use '../sizes';
+@use '../colors';
+@use '../main';
 
 header {
   display: flex;

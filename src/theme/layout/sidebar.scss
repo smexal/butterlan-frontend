@@ -1,0 +1,30 @@
+@use '../colors';
+@use '../sizes';
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  width: sizes.$size-16x * 2;
+  margin-right: sizes.$size-04x;
+
+  a {
+    color: colors.$gray-900;
+    border-bottom: 2px solid colors.$gray-400;
+    display: block;
+    line-height: sizes.$size-03x;
+    padding: sizes.$size-01x 0;
+
+    &:last-child {
+      border-bottom: none;
+    }
+
+    &:hover {
+      text-decoration: none;
+      color: colors.$color-primary-default;
+    }
+
+    &.active {
+      color: colors.$color-primary-default;
+    }
+  }
+}

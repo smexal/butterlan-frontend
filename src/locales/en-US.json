@@ -25,7 +25,9 @@
     "street_no": "Street & no.",
     "zip": "ZIP",
     "city": "City",
-    "country": "Country"
+    "country": "Country",
+    "overview": "Overview",
+    "orders": "Orders"
   },
   "event": {
     "participants": "Participants"
