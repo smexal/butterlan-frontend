@@ -22,22 +22,24 @@ import Checkout from 'views/checkout';
 
 const App = () => {
   return (
-    <main className="app">
+    <div className="app">
       <Header />
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="c/:page" element={<DynamicPage />} />
-        <Route path="event/:slug" element={<Event />} />
-        <Route path="login" element={<Login />} />
-        <Route path="profile" element={<Profile />} />
-        <Route path="profile/orders" element={<Profile />} />
-        <Route path="cart" element={<Cart />} />
-        <Route path="checkout" element={<Checkout />} />
-        <Route path="design-system" element={<DesignSystem />} />
-      </Routes>
-      <ToastContainer position="bottom-right" theme="dark" />
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="c/:page" element={<DynamicPage />} />
+          <Route path="event/:slug" element={<Event />} />
+          <Route path="login" element={<Login />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="profile/orders" element={<Profile />} />
+          <Route path="cart" element={<Cart />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="design-system" element={<DesignSystem />} />
+        </Routes>
+        <ToastContainer position="bottom-right" theme="dark" />
+      </main>
       <Footer />
-    </main>
+    </div>
   );
 };
 
