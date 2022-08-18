@@ -1,6 +1,5 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
-import mainLogo from 'assets/butterlan-logo.svg';
 import { IconButton } from 'components/atoms/icon-button';
 import { useEvents } from 'hooks/useEvents';
 import { useMainNavigation } from 'hooks/useMainNavigation';
@@ -10,6 +9,7 @@ import { useTranslation } from 'react-i18next';
 import { useUser } from 'hooks/useUser';
 import { Indicator } from 'components/atoms/indicator';
 import { useCartTotalItems } from 'lib/cart';
+import { MainLogo } from 'components/atoms/main-logo';
 
 export function Header() {
   const { t } = useTranslation();
@@ -22,11 +22,7 @@ export function Header() {
     <header className="wrapper">
       <nav className="nav">
         <Link className="logo" to="/">
-          <img
-            src={mainLogo}
-            style={{ width: '122px', height: '28px' }}
-            alt="Butterlan Logo"
-          />
+          <MainLogo />
         </Link>
         {events.map(({ id, attributes }) => {
           return (
