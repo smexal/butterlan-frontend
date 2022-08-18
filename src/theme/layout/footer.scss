@@ -1,0 +1,14 @@
+@use '../sizes';
+@use '../colors';
+@use '../main';
+
+.footer {
+  &::before {
+    content: '';
+    display: block;
+    height: 4px;
+    background-color: colors.$color-primary-default;
+    border-radius: sizes.$size-border-radius;
+    width: 100%;
+  }
+}
