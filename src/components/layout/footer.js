@@ -4,7 +4,9 @@ import React from 'react';
 export function Footer() {
   return (
     <footer className="footer">
-      <MainLogo />
+      <div className="footer-logo">
+        <MainLogo />
+      </div>
     </footer>
   );
 }

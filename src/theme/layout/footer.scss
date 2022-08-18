@@ -11,4 +11,8 @@
     border-radius: sizes.$size-border-radius;
     width: 100%;
   }
+
+  &-logo {
+    margin-top: sizes.$size-04x;
+  }
 }

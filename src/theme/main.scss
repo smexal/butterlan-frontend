@@ -35,7 +35,12 @@
   background: colors.$color-primary-default;
 }
 
-body, html {
+body {
+  min-height: 100vh;
+}
+
+body,
+html {
   color: colors.$gray-900;
   background-color: colors.$gray-000;
 }
@@ -84,7 +89,8 @@ a {
   top: 2px;
 }
 
-.card-grid, .spaced-flex {
+.card-grid,
+.spaced-flex {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
@@ -106,7 +112,7 @@ a {
 }
 
 hr {
-  border:none;
+  border: none;
   border-bottom: 2px solid colors.$gray-400;
   border-radius: sizes.$size-border-radius;
   margin: sizes.$size-02x 0;
