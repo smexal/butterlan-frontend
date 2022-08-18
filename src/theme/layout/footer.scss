@@ -12,7 +12,9 @@
     width: 100%;
   }
 
-  &-logo {
+  &-columns {
+    display: flex;
     margin-top: sizes.$size-04x;
+    justify-content: space-between;
   }
 }
