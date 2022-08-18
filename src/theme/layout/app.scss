@@ -1,0 +1,6 @@
+@use '../sizes';
+
+.app {
+  /** TODO: mobile/relative sizing */
+  margin: 0 sizes.$size-04x;
+}

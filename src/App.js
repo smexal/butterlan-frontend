@@ -4,6 +4,7 @@ import './theme/reset.scss';
 import 'react-toastify/dist/ReactToastify.min.css';
 import './theme/main.scss';
 import './theme/layout/header.scss';
+import './theme/layout/app.scss';
 
 import { Header } from 'components/layout/header';
 import { Routes, Route } from 'react-router-dom';
@@ -19,7 +20,7 @@ import Checkout from 'views/checkout';
 
 const App = () => {
   return (
-    <div className="App">
+    <main className="app">
       <Header />
       <Routes>
         <Route path="/" element={<Home />} />
@@ -33,7 +34,7 @@ const App = () => {
         <Route path="design-system" element={<DesignSystem />} />
       </Routes>
       <ToastContainer position="bottom-right" theme="dark" />
-    </div>
+    </main>
   );
 };
 
