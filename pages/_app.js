@@ -11,15 +11,10 @@ import '../theme/main.scss';
 import '../theme/layout/header.scss';
 import '../theme/layout/footer.scss';
 import '../theme/layout/app.scss';
-import '../theme/views/login.scss';
 import '../theme/views/dynamic-view.scss';
 import '../theme/views/profile.scss';
-import '../theme/views/profile.scss';
-import '../theme/views/event.scss';
 import '../theme/components/indicator.scss';
-import '../theme/components/input.scss';
 import '../theme/components/price.scss';
-import '../theme/components/cards.scss';
 import '../theme/components/cards.scss';
 import '../theme/layout/sidebar.scss';
 import '../theme/views/event.scss';
@@ -27,9 +22,9 @@ import '../theme/views/login.scss';
 import '../theme/components/input.scss';
 import '../theme/components/loader.scss';
 import '../theme/components/card-article.scss';
-import '../theme/views/dynamic-view.scss';
 import '../theme/components/radio.scss';
 import '../theme/views/home.scss';
+import '../theme/components/message.scss';
 
 export default function App({ Component, pageProps }) {
   return (

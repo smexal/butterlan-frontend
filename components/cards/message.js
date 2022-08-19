@@ -1,6 +1,5 @@
 import React from 'react';
 import FeatherIcon from 'feather-icons-react';
-import '../../theme/components/message.scss';
 
 export function Message({ message = '', type = 'error' }) {
   let icon = <></>;
