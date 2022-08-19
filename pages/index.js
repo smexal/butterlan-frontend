@@ -1,10 +1,10 @@
 import React from 'react';
-import { useEvents } from 'hooks/useEvents';
+import { useTranslation } from 'react-i18next';
 import { CardEvent } from 'components/cards/event';
 
-const App = () => {
-  const { events } = useEvents({ populate: true });
-  const t = (p) => p;
+const App = (props) => {
+  const { events } = props;
+  const { t } = useTranslation();
   return (
     <div className="app">
       <main className="main-content">
@@ -22,5 +22,13 @@ const App = () => {
     </div>
   );
 };
+
+export async function getServerSideProps(context) {
+  const filter = 'filters[start][$gte]=' + new Date().toISOString();
+
+  const res = await fetch(`${process.env.API_URL}/events?${filter}`);
+  const json = await res.json();
+  return { props: { events: json.data, pagination: json.meta.pagination } };
+}
 
 export default App;

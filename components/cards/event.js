@@ -25,24 +25,20 @@ export function CardEvent({ event }) {
             </small>
           </div>
           <small className="uppercase discreet">
-            {event.participants.data.length > 0 ? (
+            {event.participants?.data?.length > 0 && (
               <>{event.participants.data.length} / </>
-            ) : (
-              <></>
             )}
-            {amount ? `${amount} ${t('event.participants')}` : <></>}
+            {amount && `${amount} ${t('event.participants')}`}
           </small>
         </div>
         <div className="right">
           <div className="image-area">
-            {event.logo.data ? (
+            {event.logo?.data && (
               <img
                 width={80}
                 src={event.logo.data.attributes.url}
                 alt={event.logo.data.attributes.alternativeText}
               />
-            ) : (
-              <></>
             )}
           </div>
           <div className="button-area">
