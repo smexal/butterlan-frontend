@@ -1,13 +1,13 @@
 import React from 'react';
 
-import { useRouter } from '/next/router';
+import { useRouter } from 'next/router';
 import { Article } from 'components/cards/article';
 import { useEvent } from 'hooks/useEvent';
 
 const Event = () => {
   const router = useRouter();
   const { slug } = router.query;
-  const { event } = useEvent({ slug: slug });
+  const { event } = useEvent({ slug });
 
   return (
     <>

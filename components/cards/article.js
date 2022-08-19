@@ -2,7 +2,7 @@ import React from 'react';
 import FeatherIcon from 'feather-icons-react';
 import { useState } from 'react';
 import { useEffect } from 'react';
-import { useTranslation, Trans } from 'react-i18next';
+import { useTranslation } from 'react-i18next';
 import { Price } from 'components/atoms/price';
 import { IconButton } from 'components/atoms/icon-button';
 import { addToCart, setCartArticleAmount } from 'lib/cart';
@@ -59,29 +59,19 @@ export function Article({ data = {}, type = 'buy' }) {
           ) : (
             <h3>{data.attributes.title}</h3>
           )}
-          {type === 'buy' ? (
-            data.attributes.description ? (
-              <p className="discreet">{data.attributes.description}</p>
-            ) : (
-              <></>
-            )
-          ) : (
-            <></>
+          {type === 'buy' && data.attributes.description && (
+            <p className="discreet">{data.attributes.description}</p>
           )}
-          {type === 'cart' ? <Price value={data.attributes.price} /> : <></>}
+          {type === 'cart' && <Price value={data.attributes.price} />}
         </div>
       </div>
       <div className="meta">
-        {type === 'buy' ? (
+        {type === 'buy' && (
           <small className="stock strong">
-            <Trans i18nKey="article.available">
-              {{ stock: data.attributes.stock }}x Available
-            </Trans>
+            {t('article.available', { stock: data.attributes.stock })}
           </small>
-        ) : (
-          <></>
         )}
-        {type === 'buy' ? (
+        {type === 'buy' && (
           <>
             <Price value={data.attributes.price} />
             <IconButton
@@ -91,10 +81,8 @@ export function Article({ data = {}, type = 'buy' }) {
               isLoading={isLoading}
             />
           </>
-        ) : (
-          <></>
         )}
-        {type === 'cart' ? (
+        {type === 'cart' && (
           <>
             <InputAmount
               amount={data.amount}
@@ -103,8 +91,6 @@ export function Article({ data = {}, type = 'buy' }) {
             />
             <Price value={data.attributes.price * data.amount} />
           </>
-        ) : (
-          <></>
         )}
       </div>
     </div>
