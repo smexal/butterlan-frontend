@@ -1,5 +1,6 @@
 import React from 'react';
 import { useEvents } from 'hooks/useEvents';
+import { CardEvent } from 'components/cards/event';
 
 const App = () => {
   const { events } = useEvents({ populate: true });
