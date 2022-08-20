@@ -30,7 +30,9 @@
     "orders": "Orders"
   },
   "event": {
-    "participants": "Participants"
+    "participants": "Participants",
+    "buy_ticket": "Buy Ticket",
+    "seatplan": "Seatplan"
   },
   "article": {
     "available": "{{stock}}x available",

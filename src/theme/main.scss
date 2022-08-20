@@ -133,3 +133,8 @@ hr {
 header + main {
   min-height: 65vh;
 }
+
+section {
+  margin-top: sizes.$size-08x;
+  padding-bottom: sizes.$size-04x;
+}
