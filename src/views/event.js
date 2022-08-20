@@ -24,15 +24,19 @@ const Event = () => {
             <></>
           )}
         </h1>
-        <p className="discreet">{event.description}</p>
-        <div className="tickets">
-          {'data' in event.tickets ? (
-            event.tickets.data.map((buyable_ticket) => {
-              return <Article key={buyable_ticket.id} data={buyable_ticket} />;
-            })
-          ) : (
-            <></>
-          )}
+        <div className="content">
+          <p className="discreet">{event.description}</p>
+          <div className="tickets">
+            {'data' in event.tickets ? (
+              event.tickets.data.map((buyable_ticket) => {
+                return (
+                  <Article key={buyable_ticket.id} data={buyable_ticket} />
+                );
+              })
+            ) : (
+              <></>
+            )}
+          </div>
         </div>
       </div>
     </div>

@@ -122,6 +122,14 @@ hr {
   margin-top: sizes.$size-03x;
 }
 
+.flex {
+  display: flex;
+
+  .content {
+    width: 100%;
+  }
+}
+
 header + main {
   min-height: 65vh;
 }
