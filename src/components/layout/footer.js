@@ -3,7 +3,7 @@ import React from 'react';
 
 export function Footer() {
   return (
-    <footer className="footer">
+    <footer className="footer wrapper">
       <div className="footer-columns">
         <MainLogo />
         <span>Newsletter anmelden WIP</span>

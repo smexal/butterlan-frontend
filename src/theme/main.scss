@@ -121,3 +121,7 @@ hr {
 .view h1:first-child {
   margin-top: sizes.$size-03x;
 }
+
+header + main {
+  min-height: 65vh;
+}
