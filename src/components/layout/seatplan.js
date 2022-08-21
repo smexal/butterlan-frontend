@@ -6,6 +6,8 @@ import { useEffect } from 'react';
 
 import lueterkofenFull256 from 'seatplans/lueterkofen-full-256.cfg';
 
+import '../../theme/components/seatplan.scss';
+
 export function Seatplan({ type }) {
   const [plan, setPlan] = useState(false);
 
