@@ -3,7 +3,7 @@ import React from 'react';
 import { StringIdGenerator } from 'utils/string';
 
 export const seatplanParse = (_plan) => {
-  let { plan, captions } = seatplanPreParse(_plan);
+  let { plan, captions, columns } = seatplanPreParse(_plan);
   const ids = new StringIdGenerator();
   const rows = plan.split('\n');
   const planRows = [];
@@ -25,26 +25,39 @@ export const seatplanParse = (_plan) => {
         <div className="elements">{rowElements}</div>
       </div>,
     );
+
+    console.log(columns);
   }
   return planRows;
 };
 
 export const seatplanPreParse = (plan) => {
-  const lines = plan.split('\n');
+  let lines = plan.split('\n');
   var newPlan = [];
   var captions = [];
   var captionsFound = false;
+  var columns = 0;
 
   for (let index in lines) {
+    if (columns < lines[index].length) {
+      columns = lines[index].length;
+    }
     if (captionsFound) {
       let caption = lines[index].split(' ');
+      let text = caption[2];
+      if (
+        text.substr(caption[2].length - 1, caption[2].length).charCodeAt() ===
+        13
+      ) {
+        text = text.substr(0, text.length - 1);
+      }
       captions[caption[0]] = (
         <div className={`cell caption ${caption[1] == 'V' ? 'vert' : ''}`}>
-          {caption[2]}
+          {text}
         </div>
       );
     }
-    if (lines[index] === '###') {
+    if (lines[index].indexOf('###') === 0) {
       captionsFound = true;
     }
     if (!captionsFound) {
@@ -52,7 +65,7 @@ export const seatplanPreParse = (plan) => {
     }
   }
 
-  return { plan: newPlan.join('\n'), captions: captions };
+  return { plan: newPlan.join('\n'), captions: captions, columns: columns };
 };
 
 export const seatplanLoad = async (_plan) => {

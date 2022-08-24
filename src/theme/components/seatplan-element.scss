@@ -23,11 +23,144 @@
       @extend .strong;
 
       &.vert {
-        transform:rotate(90deg);
+        transform: rotate(90deg);
       }
     }
 
-    &.spacer, &.caption {
+    &.corner {
+      border-color: transparent;
+      color: transparent;
+      text-indent: 1000px;
+      overflow: hidden;
+      position: relative;
+      width: sizes.$size-02x + 4px;
+      height: sizes.$size-02x + 4px;
+      border: none;
+      margin: 0;
+
+      &.top-right {
+        &:after, &:before {
+          content: ' ';
+          display: block;
+          background-color: colors.$gray-400;
+          position: absolute;
+          left: 50%;
+          top: 50%;
+        }
+
+        &:after {
+          width: 2px;
+          height: 50%;
+        }
+        &:before {
+          left: 0;
+          width: 50%;
+          height: 2px;
+        }
+      }
+
+      &.bottom-right {
+        &:after, &:before {
+          content: ' ';
+          display: block;
+          background-color: colors.$gray-400;
+          position: absolute;
+          left: 50%;
+          top: 50%;
+        }
+
+        &:after {
+          width: 2px;
+          height: 50%;
+          top: 0;
+        }
+        &:before {
+          left: 0;
+          width: 60%;
+          height: 2px;
+        }
+      }
+
+      &.bottom-left {
+        &:after, &:before {
+          content: ' ';
+          display: block;
+          background-color: colors.$gray-400;
+          position: absolute;
+          left: 50%;
+          top: 50%;
+        }
+
+        &:after {
+          width: 2px;
+          height: 50%;
+          top: 0;
+        }
+        &:before {
+          width: 60%;
+          height: 2px;
+        }
+      }
+
+      &.top-left {
+        &:after, &:before {
+          content: ' ';
+          display: block;
+          background-color: colors.$gray-400;
+          position: absolute;
+          left: 50%;
+          top: 50%;
+        }
+
+        &:after {
+          width: 2px;
+          height: 50%;
+        }
+        &:before {
+          width: 50%;
+          height: 2px;
+        }
+      }
+    }
+
+    &.line {
+      border-color: transparent;
+      color: transparent;
+      text-indent: 1000px;
+      overflow: hidden;
+      position: relative;
+      margin: 0;
+      width: sizes.$size-02x + 4px;
+      height: sizes.$size-02x + 4px;
+      border: none;
+
+      &:after {
+        content: ' ';
+        display: block;
+        background-color: colors.$gray-400;
+        position: absolute;
+      }
+
+      &.horizontal {
+        &:after {
+          height: 2px;
+          width: 100%;
+          top: 50%;
+        }
+      }
+
+      &.vertical {
+        &:after {
+          width: 2px;
+          height: 100%;
+          left: 50%;
+          top: 0;
+        }
+      }
+    }
+
+    &.spacer,
+    &.caption {
       border-color: transparent;
     }
   }
