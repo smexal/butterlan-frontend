@@ -13,3 +13,10 @@ $size-24x: $base-size *  24px;   // 192
 $size-32x: $base-size *  32px;   // 256
 
 $size-border-radius: 4px;
+
+@mixin for-640-down {
+  @media (max-width: 640px) { @content; }
+}
+@mixin for-1024-down {
+  @media (min-width: 1024px) { @content; }
+}

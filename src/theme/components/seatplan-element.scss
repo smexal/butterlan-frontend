@@ -3,16 +3,36 @@
 @use '../typography';
 
 .seatplan {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+
   .label {
     width: sizes.$size-02x;
+    height: sizes.$size-02x;
+    border: 2px solid transparent;
+    margin: 2px;
+    text-align: center;
+    vertical-align: middle;
   }
   .cell {
     width: sizes.$size-02x;
     height: sizes.$size-02x;
     border-radius: sizes.$size-border-radius;
     border: 2px solid colors.$gray-400;
-    margin-right: 4px;
-    margin-bottom: 4px;
+    margin: 2px;
+
+    &.seat {
+      background-color: colors.$color-secondary-default;
+      border-color: darken(colors.$color-secondary-default, 5%);
+      text-indent: 999px;
+      overflow: hidden;
+
+      &.type-b {
+        background-color: darken(colors.$color-secondary-default, 20%);
+        border-color: darken(colors.$color-secondary-default, 0%);
+      }
+    }
 
     &.caption {
       display: flex;
@@ -39,7 +59,8 @@
       margin: 0;
 
       &.top-right {
-        &:after, &:before {
+        &:after,
+        &:before {
           content: ' ';
           display: block;
           background-color: colors.$gray-400;
@@ -60,7 +81,8 @@
       }
 
       &.bottom-right {
-        &:after, &:before {
+        &:after,
+        &:before {
           content: ' ';
           display: block;
           background-color: colors.$gray-400;
@@ -82,7 +104,8 @@
       }
 
       &.bottom-left {
-        &:after, &:before {
+        &:after,
+        &:before {
           content: ' ';
           display: block;
           background-color: colors.$gray-400;
@@ -103,7 +126,8 @@
       }
 
       &.top-left {
-        &:after, &:before {
+        &:after,
+        &:before {
           content: ' ';
           display: block;
           background-color: colors.$gray-400;
@@ -147,6 +171,51 @@
           width: 100%;
           top: 50%;
         }
+
+        &.split {
+          &:before {
+            content: '';
+            display: block;
+            background-color: colors.$gray-400;
+            position: absolute;
+          }
+
+          &.down:before {
+            top: 50%;
+            left: 50%;
+            width: 2px;
+            height: 50%;
+          }
+
+          &.up:before {
+            top: 0;
+            left: 50%;
+            width: 2px;
+            height: 50%;
+          }
+        }
+
+        &.door {
+          &:before {
+            width: 8px;
+            height: 8px;
+            border: 2px solid colors.$gray-400;
+            content: '';
+            position: absolute;
+          }
+
+          &.left:before {
+            left: 50%;
+            margin-left: -2px;
+            top: 0;
+            border-top-right-radius: 100px;
+          }
+          &.right:before {
+            left: 2px;
+            top: 0;
+            border-top-left-radius: 100px;
+          }
+        }
       }
 
       &.vertical {
@@ -155,6 +224,52 @@
           height: 100%;
           left: 50%;
           top: 0;
+        }
+
+        &.door {
+          &:before {
+            width: 8px;
+            height: 8px;
+            border: 2px solid colors.$gray-400;
+            content: '';
+            position: absolute;
+          }
+
+          &.bottom:before {
+            left: 0;
+            top: 0;
+            margin-top: 2px;
+            border-top-left-radius: 100px;
+          }
+          &.top:before {
+            left: 0;
+            top: 50%;
+            margin-top: -2px;
+            border-bottom-left-radius: 100px;
+          }
+        }
+
+        &.split {
+          &:before {
+            content: '';
+            display: block;
+            background-color: colors.$gray-400;
+            position: absolute;
+          }
+
+          &.right:before {
+            top: 50%;
+            left: 50%;
+            width: 50%;
+            height: 2px;
+          }
+
+          &.left:before {
+            top: 50%;
+            left: 0;
+            width: 50%;
+            height: 2px;
+          }
         }
       }
     }

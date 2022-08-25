@@ -1,7 +1,32 @@
+@use '../sizes';
+@use '../colors';
+@use '../typography';
+
 .seatplan {
+  display: flex;
+  justify-content: center;
+  padding: sizes.$size-04x;
+  background-color: colors.$gray-200;
+
+  @include sizes.for-640-down {
+    padding: sizes.$size-01x;
+  }
+
+  .plan-wrap {
+    overflow: auto;
+  }
+
   .row {
     display: flex;
-    
+
+    .label {
+      min-width: sizes.$size-02x;
+      min-height: sizes.$size-02x;
+      @extend .small;
+      @extend .strong;
+      @extend .discreet;
+    }
+
     .elements {
       display: flex;
     }

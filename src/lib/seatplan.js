@@ -7,6 +7,17 @@ export const seatplanParse = (_plan) => {
   const ids = new StringIdGenerator();
   const rows = plan.split('\n');
   const planRows = [];
+
+  // render top row with column numbers
+  let columnNames = [];
+  for (var index = 0; index < columns; index++) {
+    columnNames.push(
+      <div className="label" key={index}>
+        {index}
+      </div>,
+    );
+  }
+  planRows.push(<div className="row">{columnNames}</div>);
   for (var rowIndex in rows) {
     const rowItems = rows[rowIndex].split('');
     const rowElements = [];
@@ -25,8 +36,6 @@ export const seatplanParse = (_plan) => {
         <div className="elements">{rowElements}</div>
       </div>,
     );
-
-    console.log(columns);
   }
   return planRows;
 };

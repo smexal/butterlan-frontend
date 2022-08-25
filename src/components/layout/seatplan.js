@@ -30,7 +30,7 @@ export function Seatplan({ type }) {
         plan == 'unknown' ? (
           <p>Unable to load seatplan</p>
         ) : (
-          seatplanParse(plan)
+          <div className="plan-wrap">{seatplanParse(plan)}</div>
         )
       ) : (
         <Loader />
