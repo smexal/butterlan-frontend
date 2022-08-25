@@ -1,7 +1,10 @@
 @use '../sizes';
 
 .app {
-  /** TODO: mobile/relative sizing */
   margin: 0 sizes.$size-04x;
+
+  @include sizes.for-640-down {
+    margin: 0 sizes.$size-02x;
+  }
   overflow-x: hidden;
 }
